@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - English Medium Pre & Primary School</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('school-logo.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: 40%;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(0, 51, 153, 0.95);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff9933;
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .page-banner {
+            background-color: #003399;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* LOGIN SCREEN */
+        #loginScreen {
+            background-color: rgba(255, 255, 255, 0.97);
+            width: 100%;
+            max-width: 450px;
+            padding: 45px;
+            border-radius: 15px;
+            border-top: 8px solid #ff9933;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        #loginScreen h2 {
+            color: #003399;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #loginScreen p.subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #003399;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #003399;
+            box-shadow: 0 0 5px rgba(0, 51, 153, 0.2);
+            background-color: white;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #003399;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background-color: #002266;
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* DASHBOARD SCREEN */
+        #dashboard {
+            display: none; /* Hidden by default */
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .welcome-bar {
+            background-color: #003399;
+            color: white;
+            padding: 25px 35px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .welcome-bar h2 {
+            font-size: 1.4rem;
+        }
+
+        .welcome-bar h2 span {
+            color: #ff9933;
+        }
+
+        .welcome-bar p {
+            font-size: 0.9rem;
+            color: #ddeeff;
+        }
+
+        .logout-btn {
+            background-color: #ff9933;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #e68a2e;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: 2px solid #003399;
+            background-color: white;
+            color: #003399;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            background-color: #e6ecfa;
+        }
+
+        .tab-btn.active {
+            background-color: #003399;
+            color: white;
+        }
+
+        /* Tab Content Panels */
+        .tab-content {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            border-top: 8px solid #ff9933;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content h3 {
+            color: #003399;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .data-table th {
+            background-color: #003399;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            color: #444;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .data-table tr:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-paid {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-pending {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+
+        .grade-a {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .grade-b {
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        .grade-c {
+            color: #ef6c00;
+            font-weight: bold;
+        }
+
+        .summary-box {
+            background-color: #fff8f0;
+            border-left: 5px solid #ff9933;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .summary-box p {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .summary-box strong {
+            color: #003399;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #003399;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .page-banner h1 { font-size: 1.8rem; }
+            .page-banner { padding: 15px 30px; }
+            nav { flex-direction: column; gap: 10px; }
+            body { background-size: 80%; }
+            #loginScreen { padding: 30px; }
+            .tab-content { padding: 20px; overflow-x: auto; }
+            .welcome-bar { flex-direction: column; text-align: center; }
+            .data-table { font-size: 0.8rem; }
+            .data-table th, .data-table td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">English Medium P&P School</div>
+        <div class="nav-links">
+            <a href="EMPS.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="visit.html">Visit Us</a>
+            <a href="portal.html">Portal</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="page-banner">
+            <h1>Student Portal</h1>
+        </div>
+
+        <!-- ================= LOGIN SCREEN ================= -->
+        <div id="loginScreen">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Log in to view your fees, timetable, and results.</p>
+
+            <div id="errorBox" class="error-msg"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regNumber">Registration Number</label>
+                    <input type="text" id="regNumber" placeholder="e.g. EMW/2023/045" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-btn">Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- ================= DASHBOARD ================= -->
+        <div id="dashboard">
+
+            <!-- Welcome Bar -->
+            <div class="welcome-bar">
+                <div>
+                    <h2>Welcome, <span id="displayName">Student</span>!</h2>
+                    <p>Reg No: <span id="displayReg">---</span> | Academic Year: 2024</p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'fees')">💰 Academics & Fees</button>
+                <button class="tab-btn" onclick="openTab(event, 'timetable')">📅 Exam Timetable</button>
+                <button class="tab-btn" onclick="openTab(event, 'results')">🏆 My Results</button>
+            </div>
+
+            <!-- TAB 1: FEES -->
+            <div id="fees" class="tab-content active">
+                <h3>Academics Fees Structure - Term 1, 2024</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th>Amount (UGX)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tuition Fees</td>
+                            <td>550,000</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Scholastic Materials (Books)</td>
+                            <td>80,000</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Uniform & Sports Wear</td>
+                            <td>120,000</td>
+                            <td><span class="badge badge-pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lunch & Breakfast Program</td>
+                            <td>150,000</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Swimming Lessons</td>
+                            <td>50,000</td>
+                            <td><span class="badge badge-pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>School Bus (Route A - Wakiso Town)</td>
+                            <td>100,000</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="summary-box">
+                    <p><strong>Total Fees:</strong> UGX 1,050,000</p>
+                    <p><strong>Amount Paid:</strong> UGX 880,000</p>
+                    <p><strong>Balance Due:</strong> <span style="color:#d32f2f; font-weight:bold;">UGX 170,000</span></p>
+                    <p style="font-size:0.9rem; color:#888; margin-top:10px;">
+                        * Please clear the outstanding balance before the end of Week 6. 
+                        Contact the bursar's office for payment plans.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TAB 2: TIMETABLE -->
+            <div id="timetable" class="tab-content">
+                <h3>End of Term 1 Examination Timetable</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Subject</th>
+                            <th>Venue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15th April 2024</td>
+                            <td>Monday</td>
+                            <td>9:00 AM - 11:00 AM</td>
+                            <td>English Language</td>
+                            <td>Main Hall</td>
+                        </tr>
+                        <tr>
+                            <td>16th April 2024</td>
+                            <td>Tuesday</td>
+                            <td>9:00 AM - 11:00 AM</td>
+                            <td>Mathematics</td>
+                            <td>Main Hall</td>
+                        </tr>
+                        <tr>
+                            <td>17th April 2024</td>
+                            <td>Wednesday</td>
+                            <td>9:00 AM - 10:30 AM</td>
+                            <td>Science</td>
+                            <td>Main Hall</td>
+                        </tr>
+                        <tr>
+                            <td>18th April 2024</td>
+                            <td>Thursday</td>
+                            <td>9:00 AM - 10:30 AM</td>
+                            <td>Social Studies</td>
+                            <td>Main Hall</td>
+                        </tr>
+                        <tr>
+                            <td>19th April 2024</td>
+                            <td>Friday</td>
+                            <td>9:00 AM - 10:30 AM</td>
+                            <td>Religious Education</td>
+                            <td>Main Hall</td>
+                        </tr>
+                        <tr>
+                            <td>22nd April 2024</td>
+                            <td>Monday</td>
+                            <td>9:00 AM - 10:00 AM</td>
+                            <td>Music, Dance & Drama (Practical)</td>
+                            <td>School Grounds</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="summary-box">
+                    <p><strong>Important:</strong> Pupils must arrive by 8:30 AM on exam days.</p>
+                    <p>Bring your own pens, pencils, ruler, and geometrical set.</p>
+                    <p>School uniform is compulsory for all exam sessions.</p>
+                </div>
+            </div>
+
+            <!-- TAB 3: RESULTS -->
+            <div id="results" class="tab-content">
+                <h3>Mid-Term 1 Report Card - 2024</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks (/100)</th>
+                            <th>Grade</th>
+                            <th>Teacher's Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>English Language</td>
+                            <td>85</td>
+                            <td class="grade-a">A</td>
+                            <td>Excellent comprehension skills.</td>
+                        </tr>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>78</td>
+                            <td class="grade-b">B</td>
+                            <td>Good effort, needs more practice on fractions.</td>
+                        </tr>
+                        <tr>
+                            <td>Science</td>
+                            <td>82</td>
+                            <td class="grade-a">A</td>
+                            <td>Very curious and attentive in class.</td>
+                        </tr>
+                        <tr>
+                            <td>Social Studies</td>
+                            <td>74</td>
+                            <td class="grade-b">B</td>
+                            <td>Improving steadily. Keep reading.</td>
+                        </tr>
+                        <tr>
+                            <td>Religious Education</td>
+                            <td>88</td>
+                            <td class="grade-a">A</td>
+                            <td>Outstanding moral understanding.</td>
+                        </tr>
+                        <tr>
+                            <td>Music, Dance & Drama</td>
+                            <td>91</td>
+                            <td class="grade-a">A</td>
+                            <td>A born performer! Very confident.</td>
+                        </tr>
+                        <tr>
+                            <td>Swimming</td>
+                            <td>80</td>
+                            <td class="grade-b">B</td>
+                            <td>Great progress in water safety.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="summary-box">
+                    <p><strong>Total Marks:</strong> 578 / 700</p>
+                    <p><strong>Average:</strong> 82.6%</p>
+                    <p><strong>Position in Class:</strong> 4th out of 38 pupils</p>
+                    <p><strong>Overall Grade:</strong> <span class="grade-a">A (Excellent)</span></p>
+                    <p style="margin-top:10px;"><strong>Class Teacher's Comment:</strong> 
+                        "A very disciplined and hardworking pupil. Keep up the great work!"
+                    </p>
+                    <p><strong>Head Teacher's Comment:</strong> 
+                        "Excellent performance. We are proud of you."
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+    </footer>
+
+    <!-- JavaScript for Login, Tabs, and Logout -->
+    <script>
+        // --- LOGIN LOGIC ---
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+
+            // Get input values
+            const name = document.getElementById('studentName').value.trim();
+            const reg = document.getElementById('regNumber').value.trim();
+            const pass = document.getElementById('password').value;
+            const errorBox = document.getElementById('errorBox');
+
+            // Simple validation (Demo only - does not check a real database)
+            if (name === '' || reg === '' || pass === '') {
+                errorBox.style.display = 'block';
+                errorBox.textContent = 'Please fill in all fields.';
+                return;
+            }
+
+            if (pass.length < 4) {
+                errorBox.style.display = 'block';
+                errorBox.textContent = 'Password must be at least 4 characters.';
+                return;
+            }
+
+            // If validation passes, show the dashboard
+            errorBox.style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+
+            // Inject the student's name and reg number into the welcome bar
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('displayReg').textContent = reg;
+        });
+
+        // --- TAB SWITCHING LOGIC ---
+        function openTab(event, tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show the selected tab and highlight the button
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- LOGOUT LOGIC ---
+        function logout() {
+            // Hide dashboard and show login screen
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+
+            // Clear the form fields
+            document.getElementById('loginForm').reset();
+            document.getElementById('errorBox').style.display = 'none';
+
+            // Reset tabs to default (Fees)
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('fees').classList.add('active');
+            document.querySelector('.tab-btn').classList.add('active');
+        }
+    </script>
+    <script>
+// ============================================
+// LOGIN
+// ============================================
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const errorBox = document.getElementById('errorBox');
+    const name = document.getElementById('studentName').value.trim();
+    const reg  = document.getElementById('regNumber').value.trim();
+    const pass = document.getElementById('password').value;
+    
+    // Basic validation
+    if (!name || !reg || !pass) {
+        errorBox.style.display = 'block';
+        errorBox.textContent = 'Please fill in all fields.';
+        return;
+    }
+    
+    errorBox.style.display = 'block';
+    errorBox.style.background = '#e3f2fd';
+    errorBox.style.color = '#1565c0';
+    errorBox.textContent = 'Logging in...';
+    
+    try {
+        const response = await fetch('api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                studentName: name,
+                regNumber: reg,
+                password: pass
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Show dashboard
+            errorBox.style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('displayName').textContent = data.student.name;
+            document.getElementById('displayReg').textContent = data.student.reg_number;
+            
+            // Load fees by default
+            loadFees();
+        } else {
+            errorBox.style.background = '#ffebee';
+            errorBox.style.color = '#d32f2f';
+            errorBox.textContent = data.message;
+        }
+    } catch (err) {
+        errorBox.style.background = '#ffebee';
+        errorBox.style.color = '#d32f2f';
+        errorBox.textContent = 'Connection error. Please try again.';
+    }
+});
+
+// ============================================
+// TAB SWITCHING + DATA LOADING
+// ============================================
+function openTab(event, tabName) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+    
+    // Load the relevant data
+    if (tabName === 'fees') loadFees();
+    if (tabName === 'timetable') loadTimetable();
+    if (tabName === 'results') loadResults();
+}
+
+// ============================================
+// LOAD FEES
+// ============================================
+async function loadFees() {
+    const tbody = document.querySelector('#fees .data-table tbody');
+    tbody.innerHTML = '<tr><td colspan="3">Loading...</td></tr>';
+    
+    try {
+        const res = await fetch('api/get_fees.php');
+        const data = await res.json();
+        
+        if (!data.success) {
+            tbody.innerHTML = '<tr><td colspan="3">Failed to load fees.</td></tr>';
+            return;
+        }
+        
+        if (data.fees.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3">No fee records found.</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = data.fees.map(f => `
+            <tr>
+                <td>${f.item_description}</td>
+                <td>${Number(f.amount).toLocaleString()}</td>
+                <td><span class="badge ${f.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${f.status}</span></td>
+            </tr>
+        `).join('');
+        
+        // Update summary
+        const summary = document.querySelector('#fees .summary-box');
+        summary.innerHTML = `
+            <p><strong>Total Fees:</strong> UGX ${Number(data.summary.total).toLocaleString()}</p>
+            <p><strong>Amount Paid:</strong> UGX ${Number(data.summary.paid).toLocaleString()}</p>
+            <p><strong>Balance Due:</strong> <span style="color:#d32f2f; font-weight:bold;">UGX ${Number(data.summary.balance).toLocaleString()}</span></p>
+        `;
+    } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="3">Connection error.</td></tr>';
+    }
+}
+
+// ============================================
+// LOAD TIMETABLE
+// ============================================
+async function loadTimetable() {
+    const tbody = document.querySelector('#timetable .data-table tbody');
+    tbody.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    
+    try {
+        const res = await fetch('api/get_timetable.php');
+        const data = await res.json();
+        
+        if (!data.success || data.timetable.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5">No timetable available yet.</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = data.timetable.map(t => `
+            <tr>
+                <td>${t.exam_date}</td>
+                <td>${t.exam_day}</td>
+                <td>${t.exam_time}</td>
+                <td>${t.subject}</td>
+                <td>${t.venue}</td>
+            </tr>
+        `).join('');
+    } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5">Connection error.</td></tr>';
+    }
+}
+
+// ============================================
+// LOAD RESULTS
+// ============================================
+async function loadResults() {
+    const tbody = document.querySelector('#results .data-table tbody');
+    tbody.innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
+    
+    try {
+        const res = await fetch('api/get_results.php');
+        const data = await res.json();
+        
+        if (!data.success || data.results.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4">No results available yet.</td></tr>';
+            return;
+        }
+        
+        const gradeClass = (g) => g === 'A' ? 'grade-a' : (g === 'B' ? 'grade-b' : 'grade-c');
+        
+        tbody.innerHTML = data.results.map(r => `
+            <tr>
+                <td>${r.subject}</td>
+                <td>${r.marks}</td>
+                <td class="${gradeClass(r.grade)}">${r.grade}</td>
+                <td>${r.teacher_comment || ''}</td>
+            </tr>
+        `).join('');
+        
+        // Update summary
+        const summary = document.querySelector('#results .summary-box');
+        summary.innerHTML = `
+            <p><strong>Total Marks:</strong> ${data.summary.total_marks} / ${data.summary.max_marks}</p>
+            <p><strong>Average:</strong> ${data.summary.average}%</p>
+        `;
+    } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4">Connection error.</td></tr>';
+    }
+}
+
+// ============================================
+// LOGOUT
+// ============================================
+async function logout() {
+    try {
+        await fetch('api/logout.php');
+    } catch (err) {}
+    
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+    document.getElementById('loginForm').reset();
+    document.getElementById('errorBox').style.display = 'none';
+    
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('fees').classList.add('active');
+    document.querySelector('.tab-btn').classList.add('active');
+}
+</script>
+
+</body>
+</html>

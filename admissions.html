@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - English Medium Pre & Primary School</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Background Image Setup */
+            background-image: url('school-logo.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: 50%;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(0, 51, 153, 0.95);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff9933;
+        }
+
+        /* Main Content Area */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        /* Page Title Banner */
+        .page-banner {
+            background-color: #003399;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Content Card */
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 15px;
+            border-top: 8px solid #ff9933;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .content-card h2 {
+            color: #003399;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .content-card p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            background-color: #f4f6fb;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            background-color: #ff9933;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .step-text h3 {
+            color: #003399;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .step-text p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Requirements List */
+        .requirements-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .requirements-list li {
+            padding: 12px 0 12px 35px;
+            position: relative;
+            font-size: 1.05rem;
+            color: #444;
+            border-bottom: 1px solid #eee;
+        }
+
+        .requirements-list li::before {
+            content: "📄";
+            position: absolute;
+            left: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Fees Table */
+        .fees-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .fees-table th {
+            background-color: #003399;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .fees-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            color: #444;
+        }
+
+        .fees-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .fees-table tr:hover {
+            background-color: #f0f4ff;
+        }
+
+        .fees-note {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Call to Action */
+        .cta-box {
+            background-color: #003399;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .cta-box h2 {
+            color: white;
+            border-bottom: none;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: #ddeeff;
+            margin-bottom: 25px;
+        }
+
+        .btn-apply {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #ff9933;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-apply:hover {
+            background-color: #e68a2e;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #003399;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 30px;
+            }
+            .page-banner h1 {
+                font-size: 1.8rem;
+            }
+            .page-banner {
+                padding: 15px 30px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            body {
+                background-size: 80%;
+            }
+            .fees-table {
+                font-size: 0.85rem;
+            }
+            .fees-table th, .fees-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">English Medium P&P School</div>
+        <div class="nav-links">
+            <a href="EMPS.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="visit-school.html">Visit School</a>
+            <a href="contact.html">Contact</a>
+            <a href="portal.html">Portal</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Page Title -->
+        <div class="page-banner">
+            <h1>Admissions</h1>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="content-card">
+            <h2>Join Our Family</h2>
+            <p>
+                Thank you for considering <strong>English Medium Pre & Primary School, Wakiso</strong> 
+                for your child's education. We are excited to welcome new learners into our community 
+                of excellence. Our admissions process is simple, transparent, and designed to ensure 
+                a smooth transition for both the child and the family.
+            </p>
+            <p>
+                We accept applications for <strong>Baby Class through Primary Seven (P.7)</strong> 
+                throughout the year, subject to space availability.
+            </p>
+        </div>
+
+        <!-- How to Apply Steps -->
+        <div class="content-card">
+            <h2>How to Apply</h2>
+            <p>Follow these simple steps to secure a place for your child:</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        <h3>Fill Out the Application Form</h3>
+                        <p>Complete our online application form with accurate details about the student and parent/guardian.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        <h3>Submit Required Documents</h3>
+                        <p>Bring the necessary documents (listed below) to the school office for verification.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <h3>Interview / Assessment</h3>
+                        <p>A brief and friendly assessment will be conducted for the child to determine their placement level.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-text">
+                        <h3>Receive Admission Letter</h3>
+                        <p>Successful applicants will receive an admission letter with details on fees and reporting dates.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-text">
+                        <h3>Pay Fees & Report</h3>
+                        <p>Complete the fee payment and report to school on the designated date to begin the learning journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requirements -->
+        <div class="content-card">
+            <h2>Admission Requirements</h2>
+            <p>Please prepare the following documents when submitting your application:</p>
+            <ul class="requirements-list">
+                <li>Photocopy of the child's Birth Certificate</li>
+                <li>Photocopy of Parent/Guardian National ID</li>
+                <li>Two (2) recent passport-sized photographs of the child</li>
+                <li>Report card or testimonial from previous school (for Primary applicants)</li>
+                <li>Immunization card (for Pre-Primary applicants)</li>
+                <li>Completed Application Form (Online or at the school office)</li>
+            </ul>
+        </div>
+
+        <!-- Fees Structure -->
+        <div class="content-card">
+            <h2>Fees Structure (Per Term)</h2>
+            <p>
+                Below is an indicative fees structure. For a detailed and current fees breakdown, 
+                please contact the school office directly.
+            </p>
+            <table class="fees-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Tuition (UGX)</th>
+                        <th>Requirements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Baby Class - Top Class</td>
+                        <td>450,000</td>
+                        <td>Scholastic materials included</td>
+                    </tr>
+                    <tr>
+                        <td>Primary One - Primary Three</td>
+                        <td>550,000</td>
+                        <td>Books & Uniforms sold separately</td>
+                    </tr>
+                    <tr>
+                        <td>Primary Four - Primary Six</td>
+                        <td>600,000</td>
+                        <td>Books & Uniforms sold separately</td>
+                    </tr>
+                    <tr>
+                        <td>Primary Seven (P.7)</td>
+                        <td>650,000</td>
+                        <td>Includes mock exam fees</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="fees-note">
+                * Fees are payable at the beginning of each term. We offer flexible payment plans for parents with multiple children.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="content-card cta-box">
+            <h2>Ready to Enroll Your Child?</h2>
+            <p>Start the application process today. It only takes a few minutes.</p>
+            <a href="application.html" class="btn-apply">Fill Application Form →</a>
+            <a href="portal.html" class="btn-apply">Student Portal Login →</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
