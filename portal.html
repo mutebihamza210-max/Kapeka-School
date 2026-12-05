@@ -358,6 +358,43 @@
             color: #102a43;
         }
 
+        .fee-payment-card {
+            margin-top: 24px;
+            padding: 24px;
+            border: 1px solid #d8e5ed;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f3fbf8, #f5f8fc 68%, #fffaf0);
+            box-shadow: 0 12px 28px rgba(16, 42, 67, .06);
+        }
+
+        .fee-payment-card h4 { color: #102a43; font-size: 1.25rem; margin-bottom: 8px; }
+        .fee-payment-card > p { color: #536b80; line-height: 1.55; margin-bottom: 18px; }
+        .fee-payment-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .fee-payment-form .form-group { margin: 0; }
+        .fee-payment-form input, .fee-payment-form select {
+            width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #c8d7e2;
+            border-radius: 9px; background: #fff; color: #17324c; font-size: 1rem;
+        }
+        .fee-payment-form input:focus, .fee-payment-form select:focus { outline: 3px solid rgba(23, 153, 128, .16); border-color: #179980; }
+        .fee-payment-submit {
+            grid-column: 1 / -1; min-height: 48px; border: 0; border-radius: 10px;
+            background: #179980; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+        .fee-payment-submit:hover:not(:disabled) { background: #117d6a; box-shadow: 0 8px 18px rgba(23, 153, 128, .22); transform: translateY(-1px); }
+        .fee-payment-submit:disabled { cursor: not-allowed; opacity: .58; }
+        .payment-notice { min-height: 24px; margin: 12px 0 0; color: #536b80; font-size: .94rem; }
+        .payment-notice.error { color: #b42318; }
+        .payment-notice.success { color: #13795b; }
+        .payment-history { margin-top: 26px; }
+        .payment-history h4 { margin-bottom: 8px; }
+        .payment-check-btn {
+            padding: 6px 10px; border: 1px solid #bdd8d0; border-radius: 8px;
+            background: #fff; color: #117d6a; font-weight: 700; cursor: pointer;
+        }
+        .payment-check-btn:disabled { opacity: .5; cursor: wait; }
+        .payment-small { display: block; margin-top: 4px; color: #65798b; font-size: .8rem; }
+
         /* Footer */
         footer {
             background-color: #102a43;
@@ -378,6 +415,9 @@
             .welcome-bar { flex-direction: column; text-align: center; }
             .data-table { font-size: 0.8rem; }
             .data-table th, .data-table td { padding: 8px; }
+            .fee-payment-card { padding: 18px; }
+            .fee-payment-form { grid-template-columns: 1fr; }
+            .fee-payment-submit { grid-column: auto; }
         }
         @media (max-width: 760px) {
         nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; }
@@ -386,9 +426,283 @@
         .nav-brand { font-size: 1rem; }
         .tabs { flex-wrap: wrap; }
     }
+
+    /* Lamp-inspired student portal login. */
+    .portal-login-stage {
+        --lamp-lit: 0;
+        --lamp-glow: 245, 165, 36;
+        --lamp-x: 28%;
+        --lamp-y: 40%;
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        width: min(100%, 1120px);
+        min-height: min(680px, calc(100vh - 190px));
+        margin: auto;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 24px;
+        background: #0b0c0d;
+        box-shadow: 0 22px 65px rgba(0, 0, 0, .3);
+        color: #ece8df;
+    }
+
+    .portal-login-glow,
+    .portal-dust {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .portal-login-glow {
+        z-index: 0;
+        background:
+            radial-gradient(950px circle at var(--lamp-x) var(--lamp-y), rgba(var(--lamp-glow), calc(var(--lamp-lit) * .27)), transparent 66%),
+            radial-gradient(520px circle at var(--lamp-x) var(--lamp-y), rgba(255, 255, 255, calc(var(--lamp-lit) * .055)), transparent 60%),
+            radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, .56) 100%);
+        transition: background-color .3s ease;
+    }
+
+    .portal-dust { z-index: 0; }
+
+    .portal-login-scene {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(20px, 6vw, 84px);
+        padding: 36px 28px;
+    }
+
+    .portal-lamp {
+        position: relative;
+        width: min(300px, 72vw);
+        flex: 0 0 auto;
+    }
+
+    .portal-lamp svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .portal-lit-fx { opacity: var(--lamp-lit); }
+    .portal-rgb { fill: rgb(var(--lamp-glow)); }
+
+    #portalLampBead {
+        cursor: grab;
+        outline: none;
+        touch-action: none;
+    }
+
+    #portalLampBead:active { cursor: grabbing; }
+
+    #portalLampBead:focus-visible .portal-focus-ring {
+        opacity: 1;
+    }
+
+    .portal-focus-ring {
+        fill: none;
+        stroke: rgb(var(--lamp-glow));
+        stroke-width: 1.5;
+        opacity: 0;
+    }
+
+    .portal-lamp-hint {
+        position: absolute;
+        top: 56%;
+        left: 70%;
+        transform: translateY(-50%);
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 7px;
+        background: rgba(24, 24, 26, .82);
+        color: #e4ded1;
+        font-size: 11px;
+        letter-spacing: .02em;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .portal-lamp-hint::before {
+        color: rgb(var(--lamp-glow));
+        content: "+ ";
+    }
+
+    #loginScreen.portal-login-card {
+        position: relative;
+        width: min(380px, calc(100vw - 32px));
+        max-width: 380px;
+        padding: 28px 26px 22px;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-top: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 18px;
+        background: rgba(22, 24, 26, .78);
+        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 90px -24px rgba(var(--lamp-glow), calc(var(--lamp-lit) * .45));
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        opacity: calc(.04 + var(--lamp-lit) * .96);
+        filter: blur(calc((1 - var(--lamp-lit)) * 3px));
+        transform: translateY(calc((1 - var(--lamp-lit)) * 10px));
+        transition: opacity .35s ease, filter .35s ease, transform .35s ease, box-shadow .4s ease;
+    }
+
+    .portal-login-eyebrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: rgb(var(--lamp-glow));
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .18em;
+    }
+
+    .portal-login-eyebrow i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgb(var(--lamp-glow));
+        box-shadow: 0 0 10px rgb(var(--lamp-glow));
+        animation: portal-light-pulse 2s ease-in-out infinite;
+    }
+
+    #loginScreen.portal-login-card h2 {
+        margin: 15px 0 4px;
+        color: #f3efe6;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: -.01em;
+        text-align: left;
+    }
+
+    #loginScreen.portal-login-card p.subtitle {
+        margin: 0 0 21px;
+        color: #a9a59c;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .portal-login-card .portal-login-field {
+        margin-bottom: 14px;
+    }
+
+    .portal-login-card label {
+        margin-bottom: 6px;
+        color: #d7d3c9;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    .portal-login-card input[type="text"],
+    .portal-login-card input[type="password"] {
+        width: 100%;
+        height: 43px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 9px;
+        outline: none;
+        background: rgba(8, 9, 10, .7);
+        color: #f4f1e9;
+        font: inherit;
+        font-size: 13px;
+        transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    .portal-login-card input::placeholder { color: #77736b; }
+
+    .portal-login-card input:focus {
+        border-color: rgba(var(--lamp-glow), .8);
+        background: rgba(8, 9, 10, .88);
+        box-shadow: 0 0 0 3px rgba(var(--lamp-glow), .16);
+    }
+
+    .portal-login-card .login-btn {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 5px;
+        border: 0;
+        border-radius: 9px;
+        background: rgb(var(--lamp-glow));
+        box-shadow: 0 8px 24px -10px rgba(var(--lamp-glow), .8);
+        color: #17130a;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 750;
+        transition: transform .15s ease, filter .2s ease, box-shadow .2s ease;
+    }
+
+    .portal-login-card .login-btn:hover {
+        background: rgb(var(--lamp-glow));
+        filter: brightness(1.1);
+        box-shadow: 0 10px 27px -9px rgba(var(--lamp-glow), .72);
+        transform: translateY(-1px);
+    }
+
+    .portal-login-card .login-btn:active { transform: translateY(1px); }
+
+    .portal-login-card .error-msg {
+        margin-bottom: 14px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 9px;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .portal-login-note {
+        margin: 13px 0 0;
+        color: #8d8a82;
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .portal-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+        border: 0;
+    }
+
+    @keyframes portal-light-pulse {
+        0%, 100% { opacity: .65; box-shadow: 0 0 5px rgb(var(--lamp-glow)); }
+        50% { opacity: 1; box-shadow: 0 0 13px rgb(var(--lamp-glow)); }
+    }
+
+    @media (max-width: 760px) {
+        .container { padding: 24px 14px; }
+        .portal-login-stage { min-height: calc(100vh - 210px); border-radius: 18px; }
+        .portal-login-scene { flex-direction: column; gap: 6px; padding: 25px 12px; }
+        .portal-lamp { width: min(235px, 58vw); }
+        #loginScreen.portal-login-card { padding: 25px 22px 20px; }
+        .portal-lamp-hint { left: 68%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .portal-login-eyebrow i { animation: none; }
+        #loginScreen.portal-login-card,
+        .portal-login-card input,
+        .portal-login-card .login-btn { transition: none; }
+    }
 </style>
     <link rel="stylesheet" href="style.css">
     <script src="site.js" defer></script>
+    <script src="portal-login.js" defer></script>
 </head>
 <body>
 
@@ -400,40 +714,102 @@
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Visit Us</a>
+            <a href="directory.html">Directory</a>
             <a href="http://localhost/EMPS/portal.html">Portal</a>
             <a href="contact.html">Contact</a>
+            <a href="tutor.html">Ask Tutor</a>
         </div>
     </nav>
 
     <!-- Main Container -->
     <div class="container">
 
-        <div class="page-banner">
-            <h1>Student Portal</h1>
-        </div>
-
         <!-- ================= LOGIN SCREEN ================= -->
-        <div id="loginScreen">
-            <h2>Welcome to the Kapeeka High School portal</h2>
-            <p class="subtitle">Log in to view your fees, timetable, and results.</p>
+        <div class="portal-login-stage" id="loginStage">
+            <div class="portal-login-glow" aria-hidden="true"></div>
+            <canvas class="portal-dust" id="portalDust" aria-hidden="true"></canvas>
+            <div class="portal-login-scene">
+                <div class="portal-lamp">
+                    <svg id="portalLampSvg" viewBox="0 0 300 380" aria-labelledby="portalLampTitle">
+                        <title id="portalLampTitle">Desk lamp with a pull cord</title>
+                        <defs>
+                            <linearGradient id="portalMetal" x1="0" x2="1">
+                                <stop offset="0" stop-color="#34363b"/><stop offset=".5" stop-color="#1a1b1e"/><stop offset="1" stop-color="#0d0e10"/>
+                            </linearGradient>
+                            <linearGradient id="portalShade" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#3a3c42"/><stop offset=".45" stop-color="#1b1c20"/><stop offset="1" stop-color="#0b0b0d"/>
+                            </linearGradient>
+                            <linearGradient id="portalGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#f4cd72"/><stop offset=".55" stop-color="#c0891f"/><stop offset="1" stop-color="#7d5410"/>
+                            </linearGradient>
+                            <linearGradient id="portalCone" gradientUnits="userSpaceOnUse" x1="165" y1="165" x2="540" y2="320">
+                                <stop offset="0" style="stop-color:rgb(var(--lamp-glow))" stop-opacity=".8"/>
+                                <stop offset=".5" style="stop-color:rgb(var(--lamp-glow))" stop-opacity=".2"/>
+                                <stop offset="1" style="stop-color:rgb(var(--lamp-glow))" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="portalSoft" filterUnits="userSpaceOnUse" x="-250" y="-250" width="1100" height="900"><feGaussianBlur stdDeviation="14"/></filter>
+                            <filter id="portalBlur"><feGaussianBlur stdDeviation="5"/></filter>
+                        </defs>
+                        <ellipse cx="150" cy="340" rx="78" ry="9" fill="#000" opacity=".55" filter="url(#portalBlur)"/>
+                        <polygon class="portal-lit-fx" points="108,174 216,147 580,290 520,380 60,380" fill="url(#portalCone)" filter="url(#portalSoft)" style="mix-blend-mode:screen"/>
+                        <ellipse cx="150" cy="332" rx="54" ry="11" fill="#08090a"/>
+                        <ellipse cx="150" cy="327" rx="54" ry="10" fill="url(#portalMetal)"/>
+                        <ellipse cx="150" cy="324" rx="44" ry="7" fill="#232529"/>
+                        <line x1="150" y1="322" x2="104" y2="226" stroke="#0c0d0f" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="150" y1="322" x2="104" y2="226" stroke="#34363b" stroke-width="2" stroke-linecap="round" transform="translate(-1.5 0)"/>
+                        <line x1="104" y1="226" x2="150" y2="128" stroke="#0c0d0f" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="104" y1="226" x2="150" y2="128" stroke="#34363b" stroke-width="2" stroke-linecap="round" transform="translate(-1.5 0)"/>
+                        <circle cx="150" cy="322" r="8" fill="url(#portalGold)"/><circle cx="150" cy="322" r="3.5" fill="#2a1d06"/>
+                        <circle cx="104" cy="226" r="8" fill="url(#portalGold)"/><circle cx="104" cy="226" r="3.5" fill="#2a1d06"/>
+                        <g transform="translate(150 128) rotate(-14)">
+                            <path d="M-52 34 C-52 -14 -24 -40 6 -40 C36 -40 60 -14 60 34 Z" fill="url(#portalShade)"/>
+                            <path d="M-40 20 C-38 -6 -22 -26 -2 -33" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="4" cy="34" rx="56" ry="9" fill="#050506"/>
+                            <ellipse class="portal-rgb portal-lit-fx" cx="4" cy="35" rx="50" ry="6.5" opacity=".9"/>
+                            <ellipse class="portal-lit-fx" cx="4" cy="36" rx="18" ry="4" fill="#fff" opacity=".85" filter="url(#portalBlur)"/>
+                            <ellipse id="portalBulb" cx="4" cy="37" rx="9" ry="6" fill="#fff" class="portal-lit-fx"/>
+                            <ellipse cx="4" cy="34" rx="56" ry="9" fill="none" stroke="url(#portalGold)" stroke-width="2.5"/>
+                            <path class="portal-rgb portal-lit-fx" d="M-52 34 C-52 8 -36 -4 -10 -4 L26 -4 C48 -4 60 10 60 34 Z" opacity=".12"/>
+                            <circle cx="6" cy="-41" r="3.5" fill="url(#portalGold)"/>
+                        </g>
+                        <path id="portalLampCord" d="M186 152 L186 214" stroke="#d9b45a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                        <g id="portalLampBead" tabindex="0" role="button" aria-label="Pull the cord to turn the lamp on">
+                            <circle class="portal-rgb portal-lit-fx" cx="186" cy="215" r="14" opacity=".35" filter="url(#portalBlur)"/>
+                            <circle cx="186" cy="214" r="6.5" fill="url(#portalGold)"/>
+                            <circle cx="184.5" cy="212.5" r="2" fill="#fff" opacity=".45"/>
+                            <circle class="portal-focus-ring" cx="186" cy="214" r="12"/>
+                            <circle cx="186" cy="214" r="20" fill="transparent"/>
+                        </g>
+                    </svg>
+                    <div class="portal-lamp-hint" id="lampHint">Pull to turn on</div>
+                    <span class="portal-sr" id="lampStatus" role="status" aria-live="polite">Lamp off. Pull the cord to show the sign-in form.</span>
+                </div>
 
-            <div id="errorBox" class="error-msg"></div>
+                <section id="loginScreen" class="portal-login-card" aria-labelledby="portalLoginTitle" inert>
+                    <div class="portal-login-eyebrow"><span>STUDENT PORTAL</span><i aria-hidden="true"></i></div>
+                    <h2 id="portalLoginTitle">Welcome</h2>
+                    <p class="subtitle">Sign in to view your fees, timetable, and results.</p>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="studentName">Student Name</label>
-                    <input type="text" id="studentName" placeholder="Enter your full name" required>
-                </div>
-                <div class="form-group">
-                    <label for="regNumber">Registration Number</label>
-                    <input type="text" id="regNumber" placeholder="Enter your registration number" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Enter your password" required>
-                </div>
-                <button type="submit" class="login-btn">Login to Portal</button>
-            </form>
+                    <div id="errorBox" class="error-msg" role="alert" aria-live="polite"></div>
+
+                    <form id="loginForm">
+                        <div class="form-group portal-login-field">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
+                        <div class="form-group portal-login-field">
+                            <label for="regNumber">Registration Number</label>
+                            <input type="text" id="regNumber" placeholder="Enter your registration number" autocomplete="username" required>
+                        </div>
+                        <div class="form-group portal-login-field">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="login-btn">Login to Portal <span aria-hidden="true">&rarr;</span></button>
+                    </form>
+                    <p class="portal-login-note">Use the account details provided by the school.</p>
+                </section>
+            </div>
         </div>
 
         <!-- ================= DASHBOARD ================= -->
@@ -445,6 +821,7 @@
                     <h2>Welcome, <span id="displayName">Student</span>!</h2>
                     <p>Reg No: <span id="displayReg">---</span> | Class: <span id="displayClass">---</span></p>
                 </div>
+                <a class="directory-portal-link" href="directory.html">Find a teacher or student</a>
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
 
@@ -463,6 +840,36 @@
                     <tbody><tr><td colspan="3">Sign in to view your fee details.</td></tr></tbody>
                 </table>
                 <div class="summary-box"><p>Your fee totals will appear after sign-in.</p></div>
+                <section class="fee-payment-card" aria-labelledby="feePaymentHeading">
+                    <h4 id="feePaymentHeading">Pay school fees</h4>
+                    <p>Choose your mobile money network and enter the registered Uganda phone number. Approve the payment prompt on your phone. Your balance updates only after the provider confirms payment.</p>
+                    <form id="feePaymentForm" class="fee-payment-form">
+                        <div class="form-group">
+                            <label for="paymentNetwork">Mobile money network</label>
+                            <select id="paymentNetwork" name="provider" required>
+                                <option value="MTN">MTN Mobile Money</option>
+                                <option value="AIRTEL">Airtel Money</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentPhone">Mobile money phone number</label>
+                            <input id="paymentPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0772 123 456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentAmount">Amount to pay (UGX)</label>
+                            <input id="paymentAmount" name="amount" type="number" min="1" step="1" placeholder="Enter amount" required>
+                        </div>
+                        <button class="fee-payment-submit" id="feePaymentSubmit" type="submit">Request payment</button>
+                    </form>
+                    <p id="paymentSetupNote" class="payment-notice" role="status" aria-live="polite">Mobile money payment availability will appear after sign-in.</p>
+                    <div class="payment-history">
+                        <h4>Recent mobile money payments</h4>
+                        <table class="data-table">
+                            <thead><tr><th>Date</th><th>Network / phone</th><th>Amount (UGX)</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="paymentHistory"><tr><td colspan="5">Sign in to view payment history.</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
             <!-- TAB 2: TIMETABLE -->
             <div id="timetable" class="tab-content">
@@ -556,6 +963,14 @@ function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
 }
 
+let feePaymentCsrf = '';
+
+function setPaymentNotice(message, state = '') {
+    const notice = document.getElementById('paymentSetupNote');
+    notice.textContent = message;
+    notice.className = `payment-notice ${state}`.trim();
+}
+
 // ============================================
 // LOGIN
 // ============================================
@@ -595,7 +1010,8 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         if (data.success) {
             // Show dashboard
             errorBox.style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('loginStage').style.display = 'none';
+            window.stopPortalLoginAnimation?.();
             document.getElementById('dashboard').style.display = 'block';
             
             document.getElementById('displayName').textContent = data.student.name;
@@ -646,19 +1062,15 @@ async function loadFees() {
             tbody.innerHTML = '<tr><td colspan="3">Failed to load fees.</td></tr>';
             return;
         }
-        
-        if (data.fees.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="3">No fee records found.</td></tr>';
-            return;
-        }
-        
-        tbody.innerHTML = data.fees.map(f => `
+
+        feePaymentCsrf = data.csrf_token || '';
+        tbody.innerHTML = data.fees.length ? data.fees.map(f => `
             <tr>
                 <td>${escapeHtml(f.item_description)}</td>
                 <td>${Number(f.amount).toLocaleString()}</td>
                 <td><span class="badge ${f.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${escapeHtml(f.status)}</span></td>
             </tr>
-        `).join('');
+        `).join('') : '<tr><td colspan="3">No fee records found.</td></tr>';
         
         // Update summary
         const summary = document.querySelector('#fees .summary-box');
@@ -667,10 +1079,114 @@ async function loadFees() {
             <p><strong>Amount Paid:</strong> UGX ${Number(data.summary.paid).toLocaleString()}</p>
             <p><strong>Balance Due:</strong> <span style="color:#d32f2f; font-weight:bold;">UGX ${Number(data.summary.balance).toLocaleString()}</span></p>
         `;
+
+        const providers = data.payment_providers || {};
+        const providerSelect = document.getElementById('paymentNetwork');
+        Array.from(providerSelect.options).forEach(option => {
+            option.disabled = providers[option.value] !== true;
+        });
+        const firstReady = Array.from(providerSelect.options).find(option => !option.disabled);
+        if (firstReady && providerSelect.selectedOptions[0]?.disabled) providerSelect.value = firstReady.value;
+
+        const amountInput = document.getElementById('paymentAmount');
+        const payButton = document.getElementById('feePaymentSubmit');
+        const available = Math.floor(Number(data.summary.available_to_pay || 0));
+        amountInput.max = String(available);
+        amountInput.value = available > 0 ? String(available) : '';
+        const providerReady = Boolean(firstReady);
+        const canPay = providerReady && available > 0;
+        providerSelect.disabled = !providerReady;
+        document.getElementById('paymentPhone').disabled = !canPay;
+        amountInput.disabled = !canPay;
+        payButton.disabled = !canPay;
+        if (!providerReady) {
+            setPaymentNotice('Mobile money collections are not configured yet. The school administrator must add the MTN and/or Airtel merchant settings on the server before students can make real payments.');
+        } else if (Number(data.summary.balance) <= 0) {
+            setPaymentNotice('No fee balance is due on this account.', 'success');
+        } else if (available <= 0) {
+            setPaymentNotice('A payment request is awaiting confirmation. Check its status below before starting another one.');
+        } else {
+            setPaymentNotice(`Available to pay now: UGX ${available.toLocaleString()}. Pending requests reserve their amount until confirmed or declined.`);
+        }
+
+        const history = document.getElementById('paymentHistory');
+        if (!data.payments?.length) {
+            history.innerHTML = '<tr><td colspan="5">No mobile money payments yet.</td></tr>';
+        } else {
+            history.innerHTML = data.payments.map(payment => {
+                const status = String(payment.status || '').toUpperCase();
+                const badgeClass = status === 'SUCCESSFUL' ? 'badge-paid' : status === 'PENDING' ? 'badge-pending' : '';
+                const statusLabel = status === 'SUCCESSFUL' ? 'Paid' : status === 'PENDING' ? 'Awaiting confirmation' : 'Failed';
+                const action = status === 'PENDING'
+                    ? `<button type="button" class="payment-check-btn" data-payment-reference="${escapeHtml(payment.reference)}">Check status</button>`
+                    : '—';
+                return `<tr>
+                    <td>${escapeHtml(payment.created_at)}</td>
+                    <td>${escapeHtml(payment.provider)}<span class="payment-small">${escapeHtml(payment.phone)}</span></td>
+                    <td>${Number(payment.amount).toLocaleString()}</td>
+                    <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+                    <td>${action}</td>
+                </tr>`;
+            }).join('');
+        }
     } catch (err) {
         tbody.innerHTML = '<tr><td colspan="3">Connection error.</td></tr>';
+        setPaymentNotice('Could not load the fees account. Refresh the page and try again.', 'error');
     }
 }
+
+document.getElementById('feePaymentForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    const button = document.getElementById('feePaymentSubmit');
+    const provider = document.getElementById('paymentNetwork').value;
+    const phone = document.getElementById('paymentPhone').value.trim();
+    const amount = Number(document.getElementById('paymentAmount').value);
+    if (!feePaymentCsrf || !Number.isInteger(amount) || amount <= 0 || !phone) {
+        setPaymentNotice('Enter a valid phone number and whole-number UGX amount.', 'error');
+        return;
+    }
+
+    button.disabled = true;
+    setPaymentNotice('Sending the payment request…');
+    try {
+        const response = await fetch('api/start-fee-payment.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': feePaymentCsrf },
+            body: JSON.stringify({ provider, phone, amount })
+        });
+        const result = await response.json();
+        if (!result.success) {
+            setPaymentNotice(result.message || 'Could not start the payment.', 'error');
+            return;
+        }
+        await loadFees();
+        setPaymentNotice(result.message, result.status === 'FAILED' ? 'error' : 'success');
+    } catch (error) {
+        setPaymentNotice('Connection error. Refresh the account and check payment history before trying again.', 'error');
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById('paymentHistory').addEventListener('click', async function(event) {
+    const button = event.target.closest('[data-payment-reference]');
+    if (!button) return;
+    button.disabled = true;
+    setPaymentNotice('Checking payment status with the selected provider…');
+    try {
+        const response = await fetch('api/check-fee-payment.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': feePaymentCsrf },
+            body: JSON.stringify({ reference: button.dataset.paymentReference })
+        });
+        const result = await response.json();
+        await loadFees();
+        setPaymentNotice(result.message || 'Payment status checked.', result.status === 'SUCCESSFUL' ? 'success' : result.success ? '' : 'error');
+    } catch (error) {
+        button.disabled = false;
+        setPaymentNotice('Could not check with the provider. Try again shortly.', 'error');
+    }
+});
 
 // ============================================
 // LOAD TIMETABLE
@@ -749,7 +1265,9 @@ async function logout() {
     } catch (err) {}
     
     document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginStage').style.display = 'grid';
     document.getElementById('loginScreen').style.display = 'block';
+    window.startPortalLoginAnimation?.();
     document.getElementById('loginForm').reset();
     document.getElementById('errorBox').style.display = 'none';
     

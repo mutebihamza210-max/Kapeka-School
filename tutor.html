@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>Ask the School Tutor | Kapeeka High School</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="tutor.js" defer></script>
+</head>
+<body class="tutor-page">
+<header class="tutor-header">
+    <nav class="tutor-nav" aria-label="Main navigation">
+        <a class="tutor-brand" href="index.html">
+            <img src="image/kapeeka-crest.svg" alt="" width="38" height="44">
+            <span>Kapeeka High School</span>
+        </a>
+        <div class="tutor-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="contact.html">Contact</a>
+            <a href="directory.html">Directory</a>
+            <a href="http://localhost/EMPS/portal.html">Student Portal</a>
+        </div>
+    </nav>
+</header>
+
+<main class="tutor-main">
+    <section class="tutor-shell" aria-labelledby="tutor-title">
+        <div class="tutor-intro">
+            <p class="tutor-eyebrow">School information assistant</p>
+            <h1 id="tutor-title">Ask the school tutor</h1>
+            <p>Get help with admissions, classes and programmes, fees, the student portal, and contacting Kapeeka High School.</p>
+        </div>
+
+        <section class="tutor-panel" aria-label="Chat with the school tutor">
+            <div class="tutor-panel__header">
+                <div class="tutor-avatar" aria-hidden="true">K</div>
+                <div class="tutor-panel__identity">
+                    <h2>Kapeeka School Tutor</h2>
+                    <p>Answers from the school knowledge base</p>
+                </div>
+                <span class="tutor-connected"><span aria-hidden="true"></span> Ready</span>
+            </div>
+
+            <div class="tutor-messages" id="tutorMessages" role="log" aria-live="polite" aria-relevant="additions text">
+                <article class="tutor-message tutor-message--assistant">
+                    <p>Hello! Ask me about applying, available classes, school programmes, fees, or student services.</p>
+                </article>
+            </div>
+
+            <div class="tutor-suggestions" aria-label="Try asking">
+                <button type="button" data-tutor-question="Which classes can I apply for?">Which classes can I apply for?</button>
+                <button type="button" data-tutor-question="What programmes and subjects are offered?">Programmes and subjects</button>
+                <button type="button" data-tutor-question="How do I apply for admission?">How do I apply?</button>
+                <button type="button" data-tutor-question="How can I contact the school?">School contact details</button>
+            </div>
+
+            <form class="tutor-form" id="tutorForm">
+                <label class="visually-hidden" for="tutorQuestion">Your question</label>
+                <textarea id="tutorQuestion" name="question" rows="2" maxlength="300" placeholder="Ask a question about the school..." required></textarea>
+                <button class="tutor-send" type="submit" aria-label="Send question">
+                    <span>Ask</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+            <p class="tutor-privacy">The tutor uses public school information and does not access student accounts. If the school enables an AI provider, your question and matching school information are sent to that provider.</p>
+        </section>
+
+        <p class="tutor-contact-note">Need a confirmed answer? Call <a href="tel:+256774571337">+256 774 571 337</a> or <a href="mailto:kapeekahighschool2027@gmail.com">email the school</a>.</p>
+    </section>
+</main>
+
+<footer class="tutor-footer">
+    <p>&copy; Kapeeka High School</p>
+    <a href="index.html">Back to the school website</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>Staff and Student Directory | Kapeeka High School</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="directory.js" defer></script>
+</head>
+<body class="directory-page">
+<header class="directory-header">
+    <nav class="directory-nav" aria-label="Main navigation">
+        <a class="directory-brand" href="index.html"><img src="image/kapeeka-crest.svg" alt="" width="38" height="44"><span>Kapeeka High School</span></a>
+        <div class="directory-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="directory.html" aria-current="page">Directory</a>
+            <a href="tutor.html">Ask Tutor</a>
+            <a href="portal.html">Student Portal</a>
+        </div>
+    </nav>
+</header>
+
+<main class="directory-main">
+    <section class="directory-intro" aria-labelledby="directory-title">
+        <p class="directory-eyebrow">Student services</p>
+        <h1 id="directory-title">Find teachers and classmates</h1>
+        <p>Search staff by name or subject, and students by name or class. Sign in to the student portal first to use the directory.</p>
+    </section>
+
+    <div class="directory-grid">
+        <section class="directory-card" aria-labelledby="staff-search-title">
+            <div class="directory-card-heading">
+                <span class="directory-card-icon" aria-hidden="true">T</span>
+                <div>
+                    <h2 id="staff-search-title">Find a teacher</h2>
+                    <p>Search by staff name or subject taught.</p>
+                </div>
+            </div>
+            <form class="directory-search-form" data-type="staff">
+                <label for="staffQuery">Teacher name or subject</label>
+                <div class="directory-search-row">
+                    <input id="staffQuery" name="query" type="search" minlength="2" maxlength="80" placeholder="e.g. Mathematics" required>
+                    <button type="submit">Search staff</button>
+                </div>
+            </form>
+            <div class="directory-results" id="staffResults" aria-live="polite" aria-busy="false">
+                <p class="directory-empty">Search the staff directory to see matching teachers and their school contact details.</p>
+            </div>
+        </section>
+
+        <section class="directory-card" aria-labelledby="student-search-title">
+            <div class="directory-card-heading">
+                <span class="directory-card-icon directory-card-icon--gold" aria-hidden="true">S</span>
+                <div>
+                    <h2 id="student-search-title">Find a student</h2>
+                    <p>Search by student name or class.</p>
+                </div>
+            </div>
+            <form class="directory-search-form" data-type="students">
+                <label for="studentQuery">Student name or class</label>
+                <div class="directory-search-row">
+                    <input id="studentQuery" name="query" type="search" minlength="2" maxlength="80" placeholder="e.g. Senior Three" required>
+                    <button type="submit">Search students</button>
+                </div>
+            </form>
+            <div class="directory-results" id="studentResults" aria-live="polite" aria-busy="false">
+                <p class="directory-empty">Search for classmates by name or class. Student results show names and classes only.</p>
+            </div>
+        </section>
+    </div>
+
+    <p class="directory-privacy">Only signed-in students can search. Teacher contact details are shown for school use; student search does not display registration numbers, phone numbers, or email addresses.</p>
+</main>
+
+<footer class="directory-footer">
+    <span>&copy; Kapeeka High School</span>
+    <a href="portal.html">Return to Student Portal</a>
+</footer>
+</body>
+</html>

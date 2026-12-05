@@ -32,7 +32,7 @@
         .section-heading { margin-bottom:24px; }
         .section h2 { margin:0 0 8px; color:var(--navy); font-size:1.8rem; }
         .section-heading p { margin:0; color:var(--muted); line-height:1.6; }
-        .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
         .card { padding:24px; background:#fff; border:1px solid #d9e2ec; border-radius:14px; box-shadow:0 8px 24px rgba(16,42,67,.06); }
         .card .number { width:40px; height:40px; display:grid; place-items:center; margin-bottom:18px; border-radius:10px; background:#e6f4f1; color:var(--teal); font-weight:800; }
         .card h3 { margin:0 0 8px; color:var(--navy); }
@@ -53,6 +53,8 @@
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Campus</a>
             <a href="contact.html">Contact</a>
+            <a href="directory.html">Directory</a>
+            <a href="tutor.html">Ask Tutor</a>
             <a href="http://localhost/EMPS/portal.html">Student Portal</a>
         </div>
     </nav>
@@ -67,6 +69,7 @@
                 <div class="actions">
                     <a class="button button-primary" href="http://localhost/EMPS/portal.html">Open Student Portal</a>
                     <a class="button button-secondary" href="admissions.html">Admissions</a>
+                    <a class="button button-secondary" href="tutor.html">Ask the School Tutor</a>
                 </div>
             </div>
             <img class="hero-mark" src="image/kapeeka-crest.svg" alt="Kapeeka High School crest">
@@ -81,6 +84,7 @@
             <article class="card"><div class="number">01</div><h3>Student Portal</h3><p>Sign in to view account information, examination timetables, and academic results.</p><a href="http://localhost/EMPS/portal.html">Sign in →</a></article>
             <article class="card"><div class="number">02</div><h3>Admissions</h3><p>Read the application steps and submit learner details for the school to review.</p><a href="admissions.html">View admissions →</a></article>
             <article class="card"><div class="number">03</div><h3>Contact</h3><p>Send a message to the school through the contact form.</p><a href="contact.html">Send a message →</a></article>
+            <article class="card"><div class="number">04</div><h3>School Tutor</h3><p>Ask about admissions, classes, programmes, fees, and student services.</p><a href="tutor.html">Ask a question</a></article>
         </div>
     </section>
 </main>
