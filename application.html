@@ -211,7 +211,7 @@
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
             <a href="contact.html">Contact</a>
-            <a heref="portal.html">Portal</a>
+            <a href="portal.html">Portal</a>
         </div>
     </nav>
 
@@ -223,8 +223,9 @@
                 <h2>Student Application Form</h2>
                 <p>Please fill out all fields accurately. Admission is subject to space availability.</p>
             </div>
+            <p id="applicationFeedback" role="status" aria-live="polite" style="display:none; margin:0 0 16px; padding:12px 16px; border-radius:8px;"></p>
 
-            <form action="#" method="POST">
+            <form id="applicationForm" action="#" method="POST">
                 
                 <!-- SECTION 1: Student Info -->
                 <div class="section-title">1. Student Information</div>
@@ -315,5 +316,40 @@
         &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
     </footer>
 
+    <script>
+        const applicationForm = document.getElementById('applicationForm');
+        const applicationFeedback = document.getElementById('applicationFeedback');
+
+        applicationForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const submitButton = applicationForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            applicationFeedback.style.display = 'block';
+            applicationFeedback.style.background = '#e3f2fd';
+            applicationFeedback.style.color = '#1565c0';
+            applicationFeedback.textContent = 'Submitting your application...';
+
+            try {
+                const response = await fetch('api/submit_application.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(applicationForm)))
+                });
+                const data = await response.json();
+                applicationFeedback.style.background = response.ok && data.success ? '#e8f5e9' : '#ffebee';
+                applicationFeedback.style.color = response.ok && data.success ? '#2e7d32' : '#c62828';
+                applicationFeedback.textContent = data.message || 'Unable to submit your application.';
+                if (response.ok && data.success) applicationForm.reset();
+            } catch (error) {
+                applicationFeedback.style.background = '#ffebee';
+                applicationFeedback.style.color = '#c62828';
+                applicationFeedback.textContent = 'Connection error. Please try again when the school server is available.';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Application';
+            }
+        });
+    </script>
 </body>
 </html>

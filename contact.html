@@ -371,7 +371,8 @@
             <!-- Right Column: Contact Form -->
             <div class="contact-card">
                 <h2>Send Us a Message</h2>
-                <form action="#" method="POST">
+                <p id="contactFeedback" role="status" aria-live="polite" style="display:none; margin:0 0 16px; padding:12px 16px; border-radius:8px;"></p>
+                <form id="contactForm" action="#" method="POST">
                     <div class="form-group">
                         <label for="name">Your Full Name *</label>
                         <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -437,5 +438,40 @@
         &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
     </footer>
 
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const contactFeedback = document.getElementById('contactFeedback');
+
+        contactForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            contactFeedback.style.display = 'block';
+            contactFeedback.style.background = '#e3f2fd';
+            contactFeedback.style.color = '#1565c0';
+            contactFeedback.textContent = 'Sending your message...';
+
+            try {
+                const response = await fetch('api/submit_contact.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+                });
+                const data = await response.json();
+                contactFeedback.style.background = response.ok && data.success ? '#e8f5e9' : '#ffebee';
+                contactFeedback.style.color = response.ok && data.success ? '#2e7d32' : '#c62828';
+                contactFeedback.textContent = data.message || 'Unable to send your message.';
+                if (response.ok && data.success) contactForm.reset();
+            } catch (error) {
+                contactFeedback.style.background = '#ffebee';
+                contactFeedback.style.color = '#c62828';
+                contactFeedback.textContent = 'Connection error. Please try again when the school server is available.';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send Message';
+            }
+        });
+    </script>
 </body>
 </html>

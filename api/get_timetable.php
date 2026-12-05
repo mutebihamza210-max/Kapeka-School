@@ -1,6 +1,6 @@
 <?php
 // api/get_timetable.php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 requireLogin();
 
 $class = $_SESSION['student_class'];

@@ -1,6 +1,6 @@
 <?php
 // api/get_fees.php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 requireLogin();
 
 $reg = $_SESSION['student_reg'];

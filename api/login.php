@@ -1,14 +1,9 @@
 <?php
 // api/login.php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
-// Only allow POST requests
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    sendJson(['success' => false, 'message' => 'Invalid request method']);
-}
-
-// Get JSON input
-$input = json_decode(file_get_contents('php://input'), true);
+requirePost();
+$input = readJsonInput();
 
 $name = trim($input['studentName'] ?? '');
 $reg  = trim($input['regNumber'] ?? '');
@@ -38,7 +33,8 @@ if (!password_verify($pass, $student['password_hash'])) {
     sendJson(['success' => false, 'message' => 'Invalid registration number or password']);
 }
 
-// Success! Store in session
+// Regenerate the session ID after authentication.
+session_regenerate_id(true);
 $_SESSION['student_reg'] = $student['reg_number'];
 $_SESSION['student_name'] = $student['full_name'];
 $_SESSION['student_class'] = $student['class_name'];

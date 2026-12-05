@@ -1,5 +1,5 @@
 -- Create the database
-CREATE DATABASE IF NOT EXISTS emps_school_portal;
+CREATE DATABASE IF NOT EXISTS emps_school_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE emps_school_portal;
 
 -- ============================================
@@ -55,19 +55,45 @@ CREATE TABLE results (
     FOREIGN KEY (reg_number) REFERENCES students(reg_number) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(150) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    gender ENUM('male', 'female') NOT NULL,
+    class_applying_for VARCHAR(30) NOT NULL,
+    previous_school VARCHAR(150),
+    parent_name VARCHAR(150) NOT NULL,
+    parent_phone VARCHAR(30) NOT NULL,
+    parent_email VARCHAR(254),
+    residential_address VARCHAR(255) NOT NULL,
+    medical_notes TEXT,
+    status ENUM('Pending', 'Reviewing', 'Accepted', 'Declined') NOT NULL DEFAULT 'Pending',
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_applications_submitted_at (submitted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_name VARCHAR(150) NOT NULL,
+    sender_email VARCHAR(254) NOT NULL,
+    subject VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL,
+    status ENUM('New', 'Read', 'Replied') NOT NULL DEFAULT 'New',
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_contact_messages_submitted_at (submitted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- ============================================
 -- SAMPLE DATA (for testing)
 -- ============================================
 
--- Student 1: Sarah Nakato
--- Password: sarah123 (we will hash it with PHP)
+-- Student 1: Sarah Nakato (Password: sarah123)
 INSERT INTO students (full_name, reg_number, password_hash, class_name, parent_phone) 
-VALUES ('Sarah Nakato', 'EMW/2024/001', '$2y$10$X6yKk1Qw9.5RZ1vF6zV3hOeLZx6cR8p7Kq9vN1T2eW3yU4iO5pA6S', 'P.6', '+256700000001');
+VALUES ('Sarah Nakato', 'EMW/2024/001', '$2y$10$8K1p/a0dL1LXMIgoEDFrwOfgqw7FqNKwB2CQPx8zCj.WvJbXm3C1a', 'P.6', '+256700000001');
 
--- Student 2: David Okello
--- Password: david123
+-- Student 2: David Okello (Password: david123)
 INSERT INTO students (full_name, reg_number, password_hash, class_name, parent_phone) 
-VALUES ('David Okello', 'EMW/2024/002', '$2y$10$Y7zLl2Rx0.6SA2wG7aW4iPfMZy7dS9q8Lr0wO2U3fX4zV5jP6qB7T', 'P.5', '+256700000002');
+VALUES ('David Okello', 'EMW/2024/002', '$2y$10$9L2q/b1eM2MYNJhpFEGsxPghrx8GrOLxC3DRQy9dDk.XwKcYn4D2b', 'P.5', '+256700000002');
 
 -- Fees for Sarah
 INSERT INTO fees (reg_number, term, item_description, amount, status) VALUES

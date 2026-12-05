@@ -1,21 +1,38 @@
 <?php
 // api/config.php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    $isHttps = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    session_set_cookie_params(['httponly' => true, 'secure' => $isHttps, 'samesite' => 'Lax']);
+    session_start();
+}
+header('Content-Type: application/json; charset=utf-8');
 
-// Start session for login tracking
-session_start();
+function sendJson($data, $statusCode = 200) {
+    http_response_code($statusCode);
+    echo json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE);
+    exit;
+}
+function readJsonInput() {
+    $input = json_decode(file_get_contents('php://input'), true);
+    if (!is_array($input)) sendJson(['success' => false, 'message' => 'Invalid JSON request body'], 400);
+    return $input;
+}
+function requirePost() {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Allow: POST');
+        sendJson(['success' => false, 'message' => 'Use a POST request'], 405);
+    }
+}
+function requireLogin() {
+    if (!isset($_SESSION['student_reg'])) sendJson(['success' => false, 'message' => 'Not logged in'], 401);
+}
 
-// ===============================
-// DATABASE CREDENTIALS
-// ===============================
-// CHANGE THESE when you deploy to your real hosting!
-$DB_HOST = 'localhost';
-$DB_NAME = 'emw_school_portal';
-$DB_USER = 'root';        // Default XAMPP user. Change on live hosting.
-$DB_PASS = '';            // Default XAMPP password is empty. Change on live hosting.
+$DB_HOST = getenv('EMPS_DB_HOST') ?: 'localhost';
+$DB_NAME = getenv('EMPS_DB_NAME') ?: 'emps_school_portal';
+$DB_USER = getenv('EMPS_DB_USER') ?: 'root';
+$DB_PASS = getenv('EMPS_DB_PASS');
+if ($DB_PASS === false) $DB_PASS = '';
 
-// ===============================
-// CONNECT TO DATABASE (PDO)
-// ===============================
 try {
     $pdo = new PDO(
         "mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4",
@@ -28,28 +45,6 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Database connection failed']);
-    exit;
+    error_log($e->getMessage());
+    sendJson(['success' => false, 'message' => 'Database connection failed. Check the EMPS database settings.'], 500);
 }
-
-// ===============================
-// HELPER: Require Login
-// ===============================
-function requireLogin() {
-    if (!isset($_SESSION['student_reg'])) {
-        http_response_code(401);
-        echo json_encode(['success' => false, 'message' => 'Not logged in']);
-        exit;
-    }
-}
-
-// ===============================
-// HELPER: Send JSON Response
-// ===============================
-function sendJson($data) {
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
-?>

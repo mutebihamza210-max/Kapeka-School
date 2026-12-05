@@ -385,7 +385,7 @@
             <a href="EMPS.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
-            <a href="visit.html">Visit Us</a>
+            <a href="visit-school.html">Visit Us</a>
             <a href="portal.html">Portal</a>
             <a href="contact.html">Contact</a>
         </div>
@@ -711,6 +711,11 @@
         }
     </script>
     <script>
+function escapeHtml(value) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+}
+
 // ============================================
 // LOGIN
 // ============================================
@@ -808,9 +813,9 @@ async function loadFees() {
         
         tbody.innerHTML = data.fees.map(f => `
             <tr>
-                <td>${f.item_description}</td>
+                <td>${escapeHtml(f.item_description)}</td>
                 <td>${Number(f.amount).toLocaleString()}</td>
-                <td><span class="badge ${f.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${f.status}</span></td>
+                <td><span class="badge ${f.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${escapeHtml(f.status)}</span></td>
             </tr>
         `).join('');
         
@@ -844,11 +849,11 @@ async function loadTimetable() {
         
         tbody.innerHTML = data.timetable.map(t => `
             <tr>
-                <td>${t.exam_date}</td>
-                <td>${t.exam_day}</td>
-                <td>${t.exam_time}</td>
-                <td>${t.subject}</td>
-                <td>${t.venue}</td>
+                <td>${escapeHtml(t.exam_date)}</td>
+                <td>${escapeHtml(t.exam_day)}</td>
+                <td>${escapeHtml(t.exam_time)}</td>
+                <td>${escapeHtml(t.subject)}</td>
+                <td>${escapeHtml(t.venue)}</td>
             </tr>
         `).join('');
     } catch (err) {
@@ -876,10 +881,10 @@ async function loadResults() {
         
         tbody.innerHTML = data.results.map(r => `
             <tr>
-                <td>${r.subject}</td>
+                <td>${escapeHtml(r.subject)}</td>
                 <td>${r.marks}</td>
-                <td class="${gradeClass(r.grade)}">${r.grade}</td>
-                <td>${r.teacher_comment || ''}</td>
+                <td class="${gradeClass(r.grade)}">${escapeHtml(r.grade)}</td>
+                <td>${escapeHtml(r.teacher_comment || '')}</td>
             </tr>
         `).join('');
         
@@ -899,7 +904,7 @@ async function loadResults() {
 // ============================================
 async function logout() {
     try {
-        await fetch('api/logout.php');
+        await fetch('api/logout.php', { method: 'POST' });
     } catch (err) {}
     
     document.getElementById('dashboard').style.display = 'none';

@@ -1,6 +1,7 @@
 <?php
 // api/logout.php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
+requirePost();
 
 session_unset();
 session_destroy();
