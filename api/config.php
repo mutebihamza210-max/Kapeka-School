@@ -33,6 +33,14 @@ $DB_USER = getenv('KHS_DB_USER') ?: 'root';
 $DB_PASS = getenv('KHS_DB_PASS');
 if ($DB_PASS === false) $DB_PASS = '';
 
+// Empty-password root access is for local XAMPP only.
+$requestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$requestHost = preg_replace('/:\\d+$/', '', $requestHost);
+$isLocalDevelopment = in_array($requestHost, ['localhost', '127.0.0.1', '::1'], true);
+if (!$isLocalDevelopment && ($DB_USER === 'root' || $DB_PASS === '')) {
+    sendJson(['success' => false, 'message' => 'Configure a dedicated database user and password for this server.'], 500);
+}
+
 try {
     $pdo = new PDO(
         "mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4",

@@ -1,0 +1,3 @@
+<FilesMatch "^(config|hash)\.php$">
+    Require all denied
+</FilesMatch>

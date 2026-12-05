@@ -1,0 +1,316 @@
+/* Shared campus photo backdrop for every site page. */
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(244, 247, 250, 0.82), rgba(244, 247, 250, 0.82)),
+        url("image/image.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 450ms ease;
+}
+
+html.school-background-loading body::before {
+    opacity: 0;
+}
+
+html.school-background-ready body::before {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        transition: none;
+    }
+}
+
+.site-footer {
+    box-sizing: border-box;
+    padding: 30px 24px 18px;
+    background: #102a43;
+    color: #f2f6fb;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+    box-sizing: border-box;
+}
+
+.site-footer__inner {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+    gap: 24px 48px;
+}
+
+.site-footer__heading {
+    margin: 0 0 12px;
+    color: inherit;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+}
+
+.site-footer__contacts {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer__contacts li {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.site-footer__contacts a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.site-footer__social-link {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.site-footer__social-link:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.site-footer__social-link--whatsapp {
+    border-color: rgba(37, 211, 102, 0.7);
+}
+
+.site-footer__social-link--website {
+    border-color: rgba(105, 219, 204, 0.65);
+}
+
+.site-footer__social-link--soon {
+    cursor: default;
+    opacity: 0.88;
+}
+
+.site-footer__social-link--soon:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.site-footer__icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.site-footer__soon-label {
+    color: #c5d2df;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.site-footer__bottom {
+    width: min(100%, 1100px);
+    margin: 22px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    color: #d9e2ec;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .site-footer {
+        padding: 26px 18px 16px;
+    }
+
+    .site-footer__inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-footer__social-link {
+        transition: none;
+    }
+
+    .site-footer__social-link:hover {
+        transform: none;
+    }
+}
+
+.student-gallery {
+    box-sizing: border-box;
+    width: min(100% - 32px, 1120px);
+    margin: 42px auto;
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid rgba(16, 42, 67, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 34px rgba(16, 42, 67, 0.1);
+}
+
+.student-gallery__intro {
+    margin-bottom: 22px;
+}
+
+.student-gallery__eyebrow {
+    margin: 0 0 6px;
+    color: #1c8e7a;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.student-gallery__heading {
+    margin: 0;
+    color: #102a43;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.student-gallery__description {
+    margin: 8px 0 0;
+    color: #526779;
+    line-height: 1.55;
+}
+
+.student-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.student-gallery__figure {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #d9e2ec;
+    border-radius: 13px;
+    background: #f4f7fa;
+}
+
+.student-gallery__photo-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.student-gallery__photo-button img {
+    display: block;
+    width: 100%;
+    height: clamp(210px, 29vw, 330px);
+    object-fit: contain;
+    object-position: center;
+    background: #f4f7fa;
+    transition: filter 180ms ease;
+}
+
+.student-gallery__photo-button:hover img,
+.student-gallery__photo-button:focus-visible img {
+    filter: brightness(0.96);
+}
+
+.student-gallery__photo-button:focus-visible {
+    outline: 3px solid #1c8e7a;
+    outline-offset: -3px;
+}
+
+.student-gallery__figure figcaption {
+    padding: 11px 14px 13px;
+    color: #243b53;
+    font-weight: 650;
+}
+
+.student-photo-dialog {
+    position: fixed;
+    width: min(94vw, 1000px);
+    max-width: none;
+    max-height: 94vh;
+    padding: 52px 16px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    background: #102a43;
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.4);
+}
+
+.student-photo-dialog::backdrop {
+    background: rgba(8, 19, 30, 0.82);
+}
+
+.student-photo-dialog__image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(94vh - 78px);
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.student-photo-dialog__close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    min-width: 40px;
+    min-height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .student-gallery {
+        width: min(100% - 24px, 1120px);
+        margin: 28px auto;
+    }
+
+    .student-gallery__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-gallery__photo-button img {
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-gallery__photo-button img {
+        transition: none;
+    }
+}
