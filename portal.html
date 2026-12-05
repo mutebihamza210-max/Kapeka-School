@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal - English Medium Pre & Primary School</title>
+    <title>Student Portal | Kapeeka High School</title>
     <style>
         /* General Reset */
         * {
@@ -14,7 +14,7 @@
         }
 
         body {
-            background-image: url('school-logo.png');
+            background-image: none;
             background-repeat: no-repeat;
             background-position: center center;
             background-attachment: fixed;
@@ -27,7 +27,7 @@
 
         /* Navigation Bar */
         nav {
-            background-color: rgba(0, 51, 153, 0.95);
+            background-color: #102a43;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -40,6 +40,11 @@
         }
 
         .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
             font-size: 1.2rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -55,7 +60,7 @@
         }
 
         .nav-links a:hover {
-            color: #ff9933;
+            color: #e0a62d;
         }
 
         /* Main Container */
@@ -68,7 +73,7 @@
         }
 
         .page-banner {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 20px 60px;
             border-radius: 50px;
@@ -90,12 +95,12 @@
             max-width: 450px;
             padding: 45px;
             border-radius: 15px;
-            border-top: 8px solid #ff9933;
+            border-top: 8px solid #e0a62d;
             box-shadow: 0 15px 35px rgba(0,0,0,0.15);
         }
 
         #loginScreen h2 {
-            color: #003399;
+            color: #102a43;
             text-align: center;
             margin-bottom: 10px;
         }
@@ -114,7 +119,7 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: #003399;
+            color: #102a43;
             font-weight: 600;
             font-size: 0.9rem;
         }
@@ -132,7 +137,7 @@
 
         input:focus {
             outline: none;
-            border-color: #003399;
+            border-color: #102a43;
             box-shadow: 0 0 5px rgba(0, 51, 153, 0.2);
             background-color: white;
         }
@@ -140,7 +145,7 @@
         .login-btn {
             width: 100%;
             padding: 15px;
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             border: none;
             border-radius: 50px;
@@ -175,7 +180,7 @@
         }
 
         .welcome-bar {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 25px 35px;
             border-radius: 15px;
@@ -193,7 +198,7 @@
         }
 
         .welcome-bar h2 span {
-            color: #ff9933;
+            color: #e0a62d;
         }
 
         .welcome-bar p {
@@ -202,7 +207,7 @@
         }
 
         .logout-btn {
-            background-color: #ff9933;
+            background-color: #e0a62d;
             color: white;
             border: none;
             padding: 10px 25px;
@@ -226,9 +231,9 @@
 
         .tab-btn {
             padding: 12px 25px;
-            border: 2px solid #003399;
+            border: 2px solid #102a43;
             background-color: white;
-            color: #003399;
+            color: #102a43;
             border-radius: 50px;
             font-weight: bold;
             cursor: pointer;
@@ -241,7 +246,7 @@
         }
 
         .tab-btn.active {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
         }
 
@@ -251,7 +256,7 @@
             background-color: rgba(255, 255, 255, 0.97);
             padding: 35px;
             border-radius: 15px;
-            border-top: 8px solid #ff9933;
+            border-top: 8px solid #e0a62d;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
         }
 
@@ -266,7 +271,7 @@
         }
 
         .tab-content h3 {
-            color: #003399;
+            color: #102a43;
             font-size: 1.6rem;
             margin-bottom: 20px;
             border-bottom: 2px solid #eee;
@@ -282,7 +287,7 @@
         }
 
         .data-table th {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 14px;
             text-align: left;
@@ -337,7 +342,7 @@
 
         .summary-box {
             background-color: #fff8f0;
-            border-left: 5px solid #ff9933;
+            border-left: 5px solid #e0a62d;
             padding: 20px;
             border-radius: 10px;
             margin-top: 25px;
@@ -350,12 +355,12 @@
         }
 
         .summary-box strong {
-            color: #003399;
+            color: #102a43;
         }
 
         /* Footer */
         footer {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             text-align: center;
             padding: 15px;
@@ -374,15 +379,22 @@
             .data-table { font-size: 0.8rem; }
             .data-table th, .data-table td { padding: 8px; }
         }
-    </style>
+        @media (max-width: 760px) {
+        nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .nav-links a { margin-left: 0; }
+        .nav-brand { font-size: 1rem; }
+        .tabs { flex-wrap: wrap; }
+    }
+</style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <div class="nav-brand">English Medium P&P School</div>
+        <a class="nav-brand" href="index.html"><img src="image/kapeeka-crest.svg" alt="" width="38" height="44">Kapeeka High School</a>
         <div class="nav-links">
-            <a href="EMPS.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Visit Us</a>
@@ -400,7 +412,7 @@
 
         <!-- ================= LOGIN SCREEN ================= -->
         <div id="loginScreen">
-            <h2>Welcome Back</h2>
+            <h2>Welcome to the Kapeeka High School portal</h2>
             <p class="subtitle">Log in to view your fees, timetable, and results.</p>
 
             <div id="errorBox" class="error-msg"></div>
@@ -412,7 +424,7 @@
                 </div>
                 <div class="form-group">
                     <label for="regNumber">Registration Number</label>
-                    <input type="text" id="regNumber" placeholder="e.g. EMW/2023/045" required>
+                    <input type="text" id="regNumber" placeholder="Enter your registration number" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -429,7 +441,7 @@
             <div class="welcome-bar">
                 <div>
                     <h2>Welcome, <span id="displayName">Student</span>!</h2>
-                    <p>Reg No: <span id="displayReg">---</span> | Academic Year: 2024</p>
+                    <p>Reg No: <span id="displayReg">---</span> | Class: <span id="displayClass">---</span></p>
                 </div>
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
@@ -443,274 +455,41 @@
 
             <!-- TAB 1: FEES -->
             <div id="fees" class="tab-content active">
-                <h3>Academics Fees Structure - Term 1, 2024</h3>
+                <h3>Fees Account</h3>
                 <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Item Description</th>
-                            <th>Amount (UGX)</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Tuition Fees</td>
-                            <td>550,000</td>
-                            <td><span class="badge badge-paid">Paid</span></td>
-                        </tr>
-                        <tr>
-                            <td>Scholastic Materials (Books)</td>
-                            <td>80,000</td>
-                            <td><span class="badge badge-paid">Paid</span></td>
-                        </tr>
-                        <tr>
-                            <td>Uniform & Sports Wear</td>
-                            <td>120,000</td>
-                            <td><span class="badge badge-pending">Pending</span></td>
-                        </tr>
-                        <tr>
-                            <td>Lunch & Breakfast Program</td>
-                            <td>150,000</td>
-                            <td><span class="badge badge-paid">Paid</span></td>
-                        </tr>
-                        <tr>
-                            <td>Swimming Lessons</td>
-                            <td>50,000</td>
-                            <td><span class="badge badge-pending">Pending</span></td>
-                        </tr>
-                        <tr>
-                            <td>School Bus (Route A - Wakiso Town)</td>
-                            <td>100,000</td>
-                            <td><span class="badge badge-paid">Paid</span></td>
-                        </tr>
-                    </tbody>
+                    <thead><tr><th>Item Description</th><th>Amount (UGX)</th><th>Status</th></tr></thead>
+                    <tbody><tr><td colspan="3">Sign in to view your fee details.</td></tr></tbody>
                 </table>
-
-                <div class="summary-box">
-                    <p><strong>Total Fees:</strong> UGX 1,050,000</p>
-                    <p><strong>Amount Paid:</strong> UGX 880,000</p>
-                    <p><strong>Balance Due:</strong> <span style="color:#d32f2f; font-weight:bold;">UGX 170,000</span></p>
-                    <p style="font-size:0.9rem; color:#888; margin-top:10px;">
-                        * Please clear the outstanding balance before the end of Week 6. 
-                        Contact the bursar's office for payment plans.
-                    </p>
-                </div>
+                <div class="summary-box"><p>Your fee totals will appear after sign-in.</p></div>
             </div>
-
             <!-- TAB 2: TIMETABLE -->
             <div id="timetable" class="tab-content">
-                <h3>End of Term 1 Examination Timetable</h3>
+                <h3>Examination Timetable</h3>
                 <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Day</th>
-                            <th>Time</th>
-                            <th>Subject</th>
-                            <th>Venue</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>15th April 2024</td>
-                            <td>Monday</td>
-                            <td>9:00 AM - 11:00 AM</td>
-                            <td>English Language</td>
-                            <td>Main Hall</td>
-                        </tr>
-                        <tr>
-                            <td>16th April 2024</td>
-                            <td>Tuesday</td>
-                            <td>9:00 AM - 11:00 AM</td>
-                            <td>Mathematics</td>
-                            <td>Main Hall</td>
-                        </tr>
-                        <tr>
-                            <td>17th April 2024</td>
-                            <td>Wednesday</td>
-                            <td>9:00 AM - 10:30 AM</td>
-                            <td>Science</td>
-                            <td>Main Hall</td>
-                        </tr>
-                        <tr>
-                            <td>18th April 2024</td>
-                            <td>Thursday</td>
-                            <td>9:00 AM - 10:30 AM</td>
-                            <td>Social Studies</td>
-                            <td>Main Hall</td>
-                        </tr>
-                        <tr>
-                            <td>19th April 2024</td>
-                            <td>Friday</td>
-                            <td>9:00 AM - 10:30 AM</td>
-                            <td>Religious Education</td>
-                            <td>Main Hall</td>
-                        </tr>
-                        <tr>
-                            <td>22nd April 2024</td>
-                            <td>Monday</td>
-                            <td>9:00 AM - 10:00 AM</td>
-                            <td>Music, Dance & Drama (Practical)</td>
-                            <td>School Grounds</td>
-                        </tr>
-                    </tbody>
+                    <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject</th><th>Venue</th></tr></thead>
+                    <tbody><tr><td colspan="5">Your class timetable will appear after sign-in.</td></tr></tbody>
                 </table>
-                <div class="summary-box">
-                    <p><strong>Important:</strong> Pupils must arrive by 8:30 AM on exam days.</p>
-                    <p>Bring your own pens, pencils, ruler, and geometrical set.</p>
-                    <p>School uniform is compulsory for all exam sessions.</p>
-                </div>
             </div>
-
             <!-- TAB 3: RESULTS -->
             <div id="results" class="tab-content">
-                <h3>Mid-Term 1 Report Card - 2024</h3>
+                <h3>Academic Results</h3>
                 <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Subject</th>
-                            <th>Marks (/100)</th>
-                            <th>Grade</th>
-                            <th>Teacher's Comment</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>English Language</td>
-                            <td>85</td>
-                            <td class="grade-a">A</td>
-                            <td>Excellent comprehension skills.</td>
-                        </tr>
-                        <tr>
-                            <td>Mathematics</td>
-                            <td>78</td>
-                            <td class="grade-b">B</td>
-                            <td>Good effort, needs more practice on fractions.</td>
-                        </tr>
-                        <tr>
-                            <td>Science</td>
-                            <td>82</td>
-                            <td class="grade-a">A</td>
-                            <td>Very curious and attentive in class.</td>
-                        </tr>
-                        <tr>
-                            <td>Social Studies</td>
-                            <td>74</td>
-                            <td class="grade-b">B</td>
-                            <td>Improving steadily. Keep reading.</td>
-                        </tr>
-                        <tr>
-                            <td>Religious Education</td>
-                            <td>88</td>
-                            <td class="grade-a">A</td>
-                            <td>Outstanding moral understanding.</td>
-                        </tr>
-                        <tr>
-                            <td>Music, Dance & Drama</td>
-                            <td>91</td>
-                            <td class="grade-a">A</td>
-                            <td>A born performer! Very confident.</td>
-                        </tr>
-                        <tr>
-                            <td>Swimming</td>
-                            <td>80</td>
-                            <td class="grade-b">B</td>
-                            <td>Great progress in water safety.</td>
-                        </tr>
-                    </tbody>
+                    <thead><tr><th>Subject</th><th>Marks</th><th>Grade</th><th>Teacher's Comment</th></tr></thead>
+                    <tbody><tr><td colspan="4">Your results will appear after sign-in.</td></tr></tbody>
                 </table>
-
-                <div class="summary-box">
-                    <p><strong>Total Marks:</strong> 578 / 700</p>
-                    <p><strong>Average:</strong> 82.6%</p>
-                    <p><strong>Position in Class:</strong> 4th out of 38 pupils</p>
-                    <p><strong>Overall Grade:</strong> <span class="grade-a">A (Excellent)</span></p>
-                    <p style="margin-top:10px;"><strong>Class Teacher's Comment:</strong> 
-                        "A very disciplined and hardworking pupil. Keep up the great work!"
-                    </p>
-                    <p><strong>Head Teacher's Comment:</strong> 
-                        "Excellent performance. We are proud of you."
-                    </p>
-                </div>
+                <div class="summary-box"><p>Your results summary will appear after sign-in.</p></div>
             </div>
-
         </div>
 
     </div>
-
-    <!-- Footer -->
+<!-- Footer -->
     <footer>
-        &copy; 2024 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+        &copy; Kapeeka High School
     </footer>
 
     <!-- JavaScript for Login, Tabs, and Logout -->
-    <script>
-        // --- LOGIN LOGIC ---
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent page reload
 
-            // Get input values
-            const name = document.getElementById('studentName').value.trim();
-            const reg = document.getElementById('regNumber').value.trim();
-            const pass = document.getElementById('password').value;
-            const errorBox = document.getElementById('errorBox');
-
-            // Simple validation (Demo only - does not check a real database)
-            if (name === '' || reg === '' || pass === '') {
-                errorBox.style.display = 'block';
-                errorBox.textContent = 'Please fill in all fields.';
-                return;
-            }
-
-            if (pass.length < 4) {
-                errorBox.style.display = 'block';
-                errorBox.textContent = 'Password must be at least 4 characters.';
-                return;
-            }
-
-            // If validation passes, show the dashboard
-            errorBox.style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('dashboard').style.display = 'block';
-
-            // Inject the student's name and reg number into the welcome bar
-            document.getElementById('displayName').textContent = name;
-            document.getElementById('displayReg').textContent = reg;
-        });
-
-        // --- TAB SWITCHING LOGIC ---
-        function openTab(event, tabName) {
-            // Hide all tab contents
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-
-            // Remove active class from all tab buttons
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-
-            // Show the selected tab and highlight the button
-            document.getElementById(tabName).classList.add('active');
-            event.currentTarget.classList.add('active');
-        }
-
-        // --- LOGOUT LOGIC ---
-        function logout() {
-            // Hide dashboard and show login screen
-            document.getElementById('dashboard').style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'block';
-
-            // Clear the form fields
-            document.getElementById('loginForm').reset();
-            document.getElementById('errorBox').style.display = 'none';
-
-            // Reset tabs to default (Fees)
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('fees').classList.add('active');
-            document.querySelector('.tab-btn').classList.add('active');
-        }
-    </script>
-    <script>
+        <script>
 function escapeHtml(value) {
     const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
@@ -760,6 +539,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
             
             document.getElementById('displayName').textContent = data.student.name;
             document.getElementById('displayReg').textContent = data.student.reg_number;
+            document.getElementById('displayClass').textContent = data.student.class_name;
             
             // Load fees by default
             loadFees();

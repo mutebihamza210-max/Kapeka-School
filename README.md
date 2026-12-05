@@ -1,29 +1,28 @@
-# EMPS School Website
+# Kapeeka High School Portal
 
-The pages share one PHP API and MySQL database. Serve this folder through Apache/PHP (for example, XAMPP) so browser requests can reach the API. Opening HTML files directly with file:// will not run the backend.
+A school website and student portal built with HTML, CSS, JavaScript, PHP, and MySQL. The included KHS crest is a placeholder; replace it with the official school branding before public launch.
 
-## Create the database
+## Database setup
 
-Import sql/database.sql in phpMyAdmin, or run this from a terminal:
+Import sql/database.sql using phpMyAdmin, or run from the project folder:
 
     mysql -u root -p < sql/database.sql
 
-The script creates the emps_school_portal database, portal tables, admission applications, and contact messages.
+The script creates the kapeeka_high_school_portal database and the student, fees, timetable, results, applications, and contact message tables. The database tables are created empty. Add Kapeeka-approved student accounts, fees, timetables, and results before students sign in.
 
-## Configure the connection
+## Database connection
 
-The API reads these environment variables:
+The PHP API reads these environment variables:
 
-- EMPS_DB_HOST (default: localhost)
-- EMPS_DB_NAME (default: emps_school_portal)
-- EMPS_DB_USER (default: root)
-- EMPS_DB_PASS (default: empty, for a default local XAMPP install only)
+- KHS_DB_HOST (default: localhost)
+- KHS_DB_NAME (default: kapeeka_high_school_portal)
+- KHS_DB_USER (default: root)
+- KHS_DB_PASS (default: empty for a default local XAMPP install only)
 
-Set them in the PHP server environment before deployment. Use a dedicated database user and password on a live server.
+Use a dedicated MySQL account and a strong password on a live server.
 
-## Connected pages
+## Run the site
 
-- application.html saves admissions through api/submit_application.php.
-- contact.html saves messages through api/submit_contact.php.
-- portal.html authenticates students and loads fees, results, and class timetables through the other api endpoints.
-- The shared navigation links the pages together.
+Serve the folder through Apache with PHP and the PDO MySQL extension enabled. Opening the HTML files directly with file:// will not run the PHP API.
+
+GitHub Pages can host the static pages, but it cannot run the PHP/MySQL portal API. Use a PHP-capable web host for the complete portal and point the site to that host.

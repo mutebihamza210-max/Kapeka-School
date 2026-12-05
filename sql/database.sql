@@ -1,6 +1,6 @@
 -- Create the database
-CREATE DATABASE IF NOT EXISTS emps_school_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE emps_school_portal;
+CREATE DATABASE IF NOT EXISTS kapeeka_high_school_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE kapeeka_high_school_portal;
 
 -- ============================================
 -- TABLE 1: Students
@@ -84,46 +84,3 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ============================================
--- SAMPLE DATA (for testing)
--- ============================================
-
--- Student 1: Sarah Nakato (Password: sarah123)
-INSERT INTO students (full_name, reg_number, password_hash, class_name, parent_phone) 
-VALUES ('Sarah Nakato', 'EMW/2024/001', '$2y$10$8K1p/a0dL1LXMIgoEDFrwOfgqw7FqNKwB2CQPx8zCj.WvJbXm3C1a', 'P.6', '+256700000001');
-
--- Student 2: David Okello (Password: david123)
-INSERT INTO students (full_name, reg_number, password_hash, class_name, parent_phone) 
-VALUES ('David Okello', 'EMW/2024/002', '$2y$10$9L2q/b1eM2MYNJhpFEGsxPghrx8GrOLxC3DRQy9dDk.XwKcYn4D2b', 'P.5', '+256700000002');
-
--- Fees for Sarah
-INSERT INTO fees (reg_number, term, item_description, amount, status) VALUES
-('EMW/2024/001', 'Term 1', 'Tuition Fees', 550000.00, 'Paid'),
-('EMW/2024/001', 'Term 1', 'Scholastic Materials (Books)', 80000.00, 'Paid'),
-('EMW/2024/001', 'Term 1', 'Uniform & Sports Wear', 120000.00, 'Pending'),
-('EMW/2024/001', 'Term 1', 'Lunch & Breakfast Program', 150000.00, 'Paid'),
-('EMW/2024/001', 'Term 1', 'Swimming Lessons', 50000.00, 'Pending'),
-('EMW/2024/001', 'Term 1', 'School Bus (Route A)', 100000.00, 'Paid');
-
--- Fees for David
-INSERT INTO fees (reg_number, term, item_description, amount, status) VALUES
-('EMW/2024/002', 'Term 1', 'Tuition Fees', 500000.00, 'Paid'),
-('EMW/2024/002', 'Term 1', 'Lunch & Breakfast Program', 150000.00, 'Pending');
-
--- Exam Timetable for P.6
-INSERT INTO exam_timetable (class_name, exam_date, exam_day, exam_time, subject, venue) VALUES
-('P.6', '2024-04-15', 'Monday', '9:00 AM - 11:00 AM', 'English Language', 'Main Hall'),
-('P.6', '2024-04-16', 'Tuesday', '9:00 AM - 11:00 AM', 'Mathematics', 'Main Hall'),
-('P.6', '2024-04-17', 'Wednesday', '9:00 AM - 10:30 AM', 'Science', 'Main Hall'),
-('P.6', '2024-04-18', 'Thursday', '9:00 AM - 10:30 AM', 'Social Studies', 'Main Hall'),
-('P.6', '2024-04-19', 'Friday', '9:00 AM - 10:30 AM', 'Religious Education', 'Main Hall'),
-('P.6', '2024-04-22', 'Monday', '9:00 AM - 10:00 AM', 'Music, Dance & Drama (Practical)', 'School Grounds');
-
--- Results for Sarah
-INSERT INTO results (reg_number, term, subject, marks, grade, teacher_comment) VALUES
-('EMW/2024/001', 'Term 1', 'English Language', 85, 'A', 'Excellent comprehension skills.'),
-('EMW/2024/001', 'Term 1', 'Mathematics', 78, 'B', 'Good effort, needs more practice on fractions.'),
-('EMW/2024/001', 'Term 1', 'Science', 82, 'A', 'Very curious and attentive in class.'),
-('EMW/2024/001', 'Term 1', 'Social Studies', 74, 'B', 'Improving steadily. Keep reading.'),
-('EMW/2024/001', 'Term 1', 'Religious Education', 88, 'A', 'Outstanding moral understanding.'),
-('EMW/2024/001', 'Term 1', 'Music, Dance & Drama', 91, 'A', 'A born performer! Very confident.'),
-('EMW/2024/001', 'Term 1', 'Swimming', 80, 'B', 'Great progress in water safety.');

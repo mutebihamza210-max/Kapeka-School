@@ -7,7 +7,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 header('Content-Type: application/json; charset=utf-8');
 
-function sendJson($data, $statusCode = 200) {
+function sendJson(mixed $data, $statusCode = 200) {
     http_response_code($statusCode);
     echo json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
@@ -27,10 +27,10 @@ function requireLogin() {
     if (!isset($_SESSION['student_reg'])) sendJson(['success' => false, 'message' => 'Not logged in'], 401);
 }
 
-$DB_HOST = getenv('EMPS_DB_HOST') ?: 'localhost';
-$DB_NAME = getenv('EMPS_DB_NAME') ?: 'emps_school_portal';
-$DB_USER = getenv('EMPS_DB_USER') ?: 'root';
-$DB_PASS = getenv('EMPS_DB_PASS');
+$DB_HOST = getenv('KHS_DB_HOST') ?: 'localhost';
+$DB_NAME = getenv('KHS_DB_NAME') ?: 'kapeeka_high_school_portal';
+$DB_USER = getenv('KHS_DB_USER') ?: 'root';
+$DB_PASS = getenv('KHS_DB_PASS');
 if ($DB_PASS === false) $DB_PASS = '';
 
 try {
@@ -46,5 +46,5 @@ try {
     );
 } catch (PDOException $e) {
     error_log($e->getMessage());
-    sendJson(['success' => false, 'message' => 'Database connection failed. Check the EMPS database settings.'], 500);
+    sendJson(['success' => false, 'message' => 'Database connection failed. Check the KHS database settings.'], 500);
 }

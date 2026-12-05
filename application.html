@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apply Now - English Medium Pre & Primary School</title>
+    <title>Apply | Kapeeka High School</title>
     <style>
         /* General Reset */
         * {
@@ -15,7 +15,7 @@
 
         body {
             /* Same background setup as homepage */
-            background-image: url('school-logo.png');
+            background-image: none;
             background-repeat: no-repeat;
             background-position: center center;
             background-attachment: fixed;
@@ -28,7 +28,7 @@
 
         /* Navigation Bar (Matches Homepage) */
         nav {
-            background-color: rgba(0, 51, 153, 0.95);
+            background-color: #102a43;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -41,6 +41,11 @@
         }
 
         .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
             font-size: 1.2rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -56,7 +61,7 @@
         }
 
         .nav-links a:hover {
-            color: #ff9933;
+            color: #e0a62d;
         }
 
         /* Form Container */
@@ -74,7 +79,7 @@
             max-width: 700px;
             padding: 40px;
             border-radius: 15px;
-            border-top: 8px solid #ff9933; /* Orange accent top */
+            border-top: 8px solid #e0a62d; /* Orange accent top */
             box-shadow: 0 15px 35px rgba(0,0,0,0.15);
         }
 
@@ -84,7 +89,7 @@
         }
 
         .form-header h2 {
-            color: #003399;
+            color: #102a43;
             font-size: 1.8rem;
             text-transform: uppercase;
             margin-bottom: 5px;
@@ -112,7 +117,7 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: #003399;
+            color: #102a43;
             font-weight: 600;
             font-size: 0.9rem;
         }
@@ -134,7 +139,7 @@
 
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: #003399;
+            border-color: #102a43;
             box-shadow: 0 0 5px rgba(0, 51, 153, 0.2);
             background-color: white;
         }
@@ -148,7 +153,7 @@
         .submit-btn {
             width: 100%;
             padding: 15px;
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             border: none;
             border-radius: 50px;
@@ -167,7 +172,7 @@
         /* Section Dividers */
         .section-title {
             font-size: 1rem;
-            color: #ff9933;
+            color: #e0a62d;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin: 25px 0 15px 0;
@@ -178,7 +183,7 @@
 
         /* Footer */
         footer {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             text-align: center;
             padding: 15px;
@@ -198,15 +203,22 @@
                 background-size: 80%;
             }
         }
-    </style>
+        @media (max-width: 760px) {
+        nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .nav-links a { margin-left: 0; }
+        .nav-brand { font-size: 1rem; }
+        .tabs { flex-wrap: wrap; }
+    }
+</style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <div class="nav-brand">English Medium P&P School</div>
+        <a class="nav-brand" href="index.html"><img src="image/kapeeka-crest.svg" alt="" width="38" height="44">Kapeeka High School</a>
         <div class="nav-links">
-            <a href="EMPS.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="visit-school.html">Visit school</a>
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
@@ -221,7 +233,7 @@
             
             <div class="form-header">
                 <h2>Student Application Form</h2>
-                <p>Please fill out all fields accurately. Admission is subject to space availability.</p>
+                <p>Send your details to the Kapeeka High School admissions team for review.</p>
             </div>
             <p id="applicationFeedback" role="status" aria-live="polite" style="display:none; margin:0 0 16px; padding:12px 16px; border-radius:8px;"></p>
 
@@ -252,19 +264,15 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="classEntry">Class Applying For *</label>
+                        <label for="classEntry">Level Applying For *</label>
                         <select id="classEntry" name="classEntry" required>
-                            <option value="">Select Class</option>
-                            <option value="baby">Baby Class</option>
-                            <option value="middle">Middle Class</option>
-                            <option value="top">Top Class</option>
-                            <option value="p1">Primary One (P.1)</option>
-                            <option value="p2">Primary Two (P.2)</option>
-                            <option value="p3">Primary Three (P.3)</option>
-                            <option value="p4">Primary Four (P.4)</option>
-                            <option value="p5">Primary Five (P.5)</option>
-                            <option value="p6">Primary Six (P.6)</option>
-                            <option value="p7">Primary Seven (P.7)</option>
+                            <option value="">Select Level</option>
+                            <option value="S.1">Senior One (S.1)</option>
+                            <option value="S.2">Senior Two (S.2)</option>
+                            <option value="S.3">Senior Three (S.3)</option>
+                            <option value="S.4">Senior Four (S.4)</option>
+                            <option value="S.5">Senior Five (S.5)</option>
+                            <option value="S.6">Senior Six (S.6)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -294,7 +302,7 @@
 
                 <div class="form-group">
                     <label for="address">Residential Address / Village *</label>
-                    <input type="text" id="address" name="address" placeholder="e.g. Wakiso, Nansana" required>
+                    <input type="text" id="address" name="address" placeholder="e.g. , Nansana" required>
                 </div>
 
                 <!-- SECTION 3: Additional Info -->
@@ -313,7 +321,7 @@
 
     <!-- Footer -->
     <footer>
-        &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+        &copy; Kapeeka High School
     </footer>
 
     <script>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - English Medium Pre & Primary School</title>
+    <title>About | Kapeeka High School</title>
     <style>
         /* General Reset */
         * {
@@ -15,7 +15,7 @@
 
         body {
             /* Background Image Setup */
-            background-image: url('school-logo.png');
+            background-image: none;
             background-repeat: no-repeat;
             background-position: center center;
             background-attachment: fixed;
@@ -28,7 +28,7 @@
 
         /* Navigation Bar */
         nav {
-            background-color: rgba(0, 51, 153, 0.95);
+            background-color: #102a43;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -41,6 +41,11 @@
         }
 
         .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
             font-size: 1.2rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -56,7 +61,7 @@
         }
 
         .nav-links a:hover {
-            color: #ff9933;
+            color: #e0a62d;
         }
 
         /* Main Content Area */
@@ -70,7 +75,7 @@
 
         /* Page Title Banner */
         .page-banner {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 20px 60px;
             border-radius: 50px;
@@ -92,13 +97,13 @@
             width: 100%;
             padding: 50px;
             border-radius: 15px;
-            border-top: 8px solid #ff9933;
+            border-top: 8px solid #e0a62d;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
             margin-bottom: 40px;
         }
 
         .about-card h2 {
-            color: #003399;
+            color: #102a43;
             font-size: 1.8rem;
             margin-bottom: 20px;
             border-bottom: 2px solid #eee;
@@ -117,13 +122,13 @@
             font-size: 1.5rem;
             font-style: italic;
             font-weight: bold;
-            color: #ff9933;
+            color: #e0a62d;
             margin: 30px 0;
             padding: 20px;
             background-color: #fff8f0;
             border-radius: 10px;
-            border-left: 5px solid #ff9933;
-            border-right: 5px solid #ff9933;
+            border-left: 5px solid #e0a62d;
+            border-right: 5px solid #e0a62d;
         }
 
         /* Core Values Grid */
@@ -148,7 +153,7 @@
         }
 
         .value-box h3 {
-            color: #003399;
+            color: #102a43;
             margin-bottom: 10px;
             font-size: 1.2rem;
             text-transform: uppercase;
@@ -178,14 +183,14 @@
             content: "✔";
             position: absolute;
             left: 0;
-            color: #ff9933;
+            color: #e0a62d;
             font-weight: bold;
             font-size: 1.2rem;
         }
 
         /* Footer */
         footer {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             text-align: center;
             padding: 15px;
@@ -211,15 +216,22 @@
                 background-size: 80%;
             }
         }
-    </style>
+        @media (max-width: 760px) {
+        nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .nav-links a { margin-left: 0; }
+        .nav-brand { font-size: 1rem; }
+        .tabs { flex-wrap: wrap; }
+    }
+</style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <div class="nav-brand">English Medium P&P School</div>
+        <a class="nav-brand" href="index.html"><img src="image/kapeeka-crest.svg" alt="" width="38" height="44">Kapeeka High School</a>
         <div class="nav-links">
-            <a href="EMPS.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Visit School</a>
@@ -230,88 +242,28 @@
 
     <!-- Main Content -->
     <div class="container">
-
-        <!-- Page Title -->
-        <div class="page-banner">
-            <h1>About Us</h1>
-        </div>
-
-        <!-- Who We Are Section -->
+        <div class="page-banner"><h1>About Kapeeka High School</h1></div>
         <div class="about-card">
-            <h2>Who We Are</h2>
-            <p>
-                <strong>English Medium Pre & Primary School, Wakiso</strong> is a community-centered 
-                institution dedicated to nurturing young learners from an early age. Located in the heart 
-                of Wakiso District, we provide a safe, loving, and stimulating environment where children 
-                can explore, learn, and grow into confident individuals.
-            </p>
-            <p>
-                We believe that every child is unique and possesses unlimited potential. Our dedicated 
-                team of teachers and staff is committed to unlocking that potential through a balanced 
-                curriculum that combines academic excellence with moral and social development.
-            </p>
-
-            <!-- Motto -->
-            <div class="motto-highlight">
-                "We Embrace Victory"
-            </div>
-
-            <h2>Our Vision</h2>
-            <p>
-                To be a leading center of academic excellence in Wakiso and beyond, producing 
-                well-rounded, disciplined, and innovative learners who are ready to make a positive 
-                impact on their communities and the world.
-            </p>
-
-            <h2>Our Mission</h2>
-            <p>
-                To provide quality, affordable education through a child-centered approach that 
-                fosters creativity, critical thinking, and strong moral values, in partnership with 
-                parents and the community.
-            </p>
+            <h2>One place for school information</h2>
+            <p>This portal brings together admissions information, school contact, and student services. Students can sign in to view their fees, examination timetable, and academic results.</p>
+            <p>Families can use the admissions form to send learner details for review and use the contact form to reach the school.</p>
+            
+            <h2>Student Services</h2>
+            <p>Records shown after sign-in come from the school database. If information is missing or needs correcting, contact the school office.</p>
         </div>
-
-        <!-- Core Values Section -->
         <div class="about-card">
-            <h2>Our Core Values</h2>
+            <h2>Using the Portal</h2>
             <div class="values-grid">
-                <div class="value-box">
-                    <h3>Integrity</h3>
-                    <p>We teach our learners to be honest, trustworthy, and upright in all their dealings.</p>
-                </div>
-                <div class="value-box">
-                    <h3>Excellence</h3>
-                    <p>We strive for the highest standards in academics, character, and co-curricular activities.</p>
-                </div>
-                <div class="value-box">
-                    <h3>Respect</h3>
-                    <p>We cultivate a culture of respect for self, others, authority, and the environment.</p>
-                </div>
-                <div class="value-box">
-                    <h3>Teamwork</h3>
-                    <p>We encourage collaboration between learners, teachers, and parents to achieve success.</p>
-                </div>
+                <div class="value-box"><h3>Admissions</h3><p>Submit learner details through the application page.</p></div>
+                <div class="value-box"><h3>Fees</h3><p>Review fee items and balances after signing in.</p></div>
+                <div class="value-box"><h3>Timetable</h3><p>Check the examination timetable assigned to your class.</p></div>
+                <div class="value-box"><h3>Results</h3><p>View academic results available to your account.</p></div>
             </div>
         </div>
-
-        <!-- Why Choose Us Section -->
-        <div class="about-card">
-            <h2>Why Choose Us?</h2>
-            <ul class="why-choose-list">
-                <li><strong>Qualified & Caring Teachers:</strong> Our staff is trained and passionate about early childhood and primary education.</li>
-                <li><strong>Child-Friendly Environment:</strong> Safe, clean, and spacious grounds designed for learning and play.</li>
-                <li><strong>Balanced Curriculum:</strong> We follow the national curriculum while incorporating modern teaching methods.</li>
-                <li><strong>Co-Curricular Activities:</strong> Sports, music, drama, and clubs to develop talents beyond the classroom.</li>
-                <li><strong>Affordable Fees:</strong> Quality education at reasonable rates, with flexible payment plans for parents.</li>
-                <li><strong>Strong Parental Partnership:</strong> We keep parents involved through regular communication and meetings.</li>
-            </ul>
-        </div>
-
     </div>
-
-    <!-- Footer -->
+<!-- Footer -->
     <footer>
-        &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+        &copy; Kapeeka High School
     </footer>
 
 </body>

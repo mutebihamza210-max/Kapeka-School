@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-labelledby="title">
+  <title id="title">Kapeeka High School crest</title>
+  <path d="M12 10h96v66c0 28-18 43-48 55C30 119 12 104 12 76z" fill="#102a43" stroke="#e0a62d" stroke-width="5"/>
+  <path d="M25 24h70v48c0 19-12 31-35 42C37 103 25 91 25 72z" fill="#fff"/>
+  <path d="M60 41 48 56h24z" fill="#e0a62d"/>
+  <text x="60" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#102a43">KHS</text>
+  <path d="M39 89c8-4 15-4 21 0v12c-6-4-13-4-21 0zm42 0c-8-4-15-4-21 0v12c6-4 13-4 21 0z" fill="none" stroke="#1c8e7a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

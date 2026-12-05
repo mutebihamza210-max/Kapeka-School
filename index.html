@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>Kapeeka High School | School Portal</title>
+    <style>
+        :root { --navy:#102a43; --teal:#1c8e7a; --gold:#e0a62d; --ink:#243b53; --muted:#627d98; --paper:#f4f7fa; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--paper); }
+        a { color:inherit; }
+        header { background:var(--navy); color:#fff; }
+        nav { max-width:1180px; margin:auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+        .brand { display:flex; align-items:center; gap:12px; color:#fff; font-weight:800; text-decoration:none; letter-spacing:.04em; }
+        .brand img { width:44px; height:50px; }
+        .links { display:flex; flex-wrap:wrap; align-items:center; gap:22px; }
+        .links a { color:#eaf2f8; text-decoration:none; font-weight:600; }
+        .links a:hover { color:var(--gold); }
+        main { flex:1; }
+        .hero { position:relative; overflow:hidden; background:linear-gradient(120deg,#102a43 0%,#164e63 65%,#1c8e7a 100%); color:#fff; }
+        .hero-inner { max-width:1180px; margin:auto; min-height:510px; padding:76px 24px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:42px; }
+        .eyebrow { display:inline-block; margin:0 0 18px; padding:8px 12px; border:1px solid rgba(255,255,255,.35); border-radius:999px; color:#ffe8b0; font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+        h1 { margin:0; max-width:760px; font-size:clamp(2.5rem,6vw,4.8rem); line-height:1.02; letter-spacing:-.04em; }
+        .hero p { max-width:650px; margin:22px 0 0; color:#e3edf3; font-size:1.13rem; line-height:1.7; }
+        .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+        .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:9px; font-weight:700; text-decoration:none; }
+        .button-primary { background:var(--gold); color:#172b3a; }
+        .button-secondary { border:1px solid rgba(255,255,255,.55); color:#fff; }
+        .hero-mark { justify-self:center; width:min(100%,290px); filter:drop-shadow(0 20px 28px rgba(0,0,0,.2)); }
+        .section { max-width:1180px; margin:auto; padding:54px 24px 68px; }
+        .section-heading { margin-bottom:24px; }
+        .section h2 { margin:0 0 8px; color:var(--navy); font-size:1.8rem; }
+        .section-heading p { margin:0; color:var(--muted); line-height:1.6; }
+        .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .card { padding:24px; background:#fff; border:1px solid #d9e2ec; border-radius:14px; box-shadow:0 8px 24px rgba(16,42,67,.06); }
+        .card .number { width:40px; height:40px; display:grid; place-items:center; margin-bottom:18px; border-radius:10px; background:#e6f4f1; color:var(--teal); font-weight:800; }
+        .card h3 { margin:0 0 8px; color:var(--navy); }
+        .card p { margin:0 0 16px; color:var(--muted); line-height:1.6; }
+        .card a { color:var(--teal); font-weight:700; text-decoration:none; }
+        footer { padding:20px 24px; text-align:center; color:#d9e2ec; background:var(--navy); }
+        @media(max-width:760px) { nav { align-items:flex-start; flex-direction:column; } .links { gap:14px; } .hero-inner { min-height:auto; padding:58px 24px; grid-template-columns:1fr; } .hero-mark { width:170px; } .cards { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav aria-label="Main navigation">
+        <a class="brand" href="index.html"><img src="image/kapeeka-crest.svg" alt=""><span>Kapeeka High School</span></a>
+        <div class="links">
+            <a href="about.html">About</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="visit-school.html">Campus</a>
+            <a href="contact.html">Contact</a>
+            <a href="portal.html">Student Portal</a>
+        </div>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <p class="eyebrow">School information and student services</p>
+                <h1>Kapeeka High School</h1>
+                <p>Find admissions information, contact the school, or sign in to view your student account, fees, timetable, and results.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="portal.html">Open Student Portal</a>
+                    <a class="button button-secondary" href="admissions.html">Admissions</a>
+                </div>
+            </div>
+            <img class="hero-mark" src="image/kapeeka-crest.svg" alt="Kapeeka High School crest">
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-heading">
+            <h2>What would you like to do?</h2>
+            <p>Choose a service to continue.</p>
+        </div>
+        <div class="cards">
+            <article class="card"><div class="number">01</div><h3>Student Portal</h3><p>Sign in to view account information, examination timetables, and academic results.</p><a href="portal.html">Sign in →</a></article>
+            <article class="card"><div class="number">02</div><h3>Admissions</h3><p>Read the application steps and submit learner details for the school to review.</p><a href="admissions.html">View admissions →</a></article>
+            <article class="card"><div class="number">03</div><h3>Contact</h3><p>Send a message to the school through the contact form.</p><a href="contact.html">Send a message →</a></article>
+        </div>
+    </section>
+</main>
+<footer>© Kapeeka High School</footer>
+</body>
+</html>

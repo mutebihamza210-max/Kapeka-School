@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admissions - English Medium Pre & Primary School</title>
+    <title>Admissions | Kapeeka High School</title>
     <style>
         /* General Reset */
         * {
@@ -15,7 +15,7 @@
 
         body {
             /* Background Image Setup */
-            background-image: url('school-logo.png');
+            background-image: none;
             background-repeat: no-repeat;
             background-position: center center;
             background-attachment: fixed;
@@ -28,7 +28,7 @@
 
         /* Navigation Bar */
         nav {
-            background-color: rgba(0, 51, 153, 0.95);
+            background-color: #102a43;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -41,6 +41,11 @@
         }
 
         .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
             font-size: 1.2rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -56,7 +61,7 @@
         }
 
         .nav-links a:hover {
-            color: #ff9933;
+            color: #e0a62d;
         }
 
         /* Main Content Area */
@@ -70,7 +75,7 @@
 
         /* Page Title Banner */
         .page-banner {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 20px 60px;
             border-radius: 50px;
@@ -92,13 +97,13 @@
             width: 100%;
             padding: 50px;
             border-radius: 15px;
-            border-top: 8px solid #ff9933;
+            border-top: 8px solid #e0a62d;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
             margin-bottom: 40px;
         }
 
         .content-card h2 {
-            color: #003399;
+            color: #102a43;
             font-size: 1.8rem;
             margin-bottom: 20px;
             border-bottom: 2px solid #eee;
@@ -135,7 +140,7 @@
         }
 
         .step-number {
-            background-color: #ff9933;
+            background-color: #e0a62d;
             color: white;
             font-size: 1.3rem;
             font-weight: bold;
@@ -150,7 +155,7 @@
         }
 
         .step-text h3 {
-            color: #003399;
+            color: #102a43;
             margin-bottom: 5px;
             font-size: 1.1rem;
         }
@@ -191,7 +196,7 @@
         }
 
         .fees-table th {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             padding: 15px;
             text-align: left;
@@ -220,7 +225,7 @@
 
         /* Call to Action */
         .cta-box {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             text-align: center;
             padding: 40px;
@@ -242,7 +247,7 @@
         .btn-apply {
             display: inline-block;
             padding: 15px 40px;
-            background-color: #ff9933;
+            background-color: #e0a62d;
             color: white;
             text-decoration: none;
             font-weight: bold;
@@ -258,7 +263,7 @@
 
         /* Footer */
         footer {
-            background-color: #003399;
+            background-color: #102a43;
             color: white;
             text-align: center;
             padding: 15px;
@@ -290,15 +295,22 @@
                 padding: 10px;
             }
         }
-    </style>
+        @media (max-width: 760px) {
+        nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .nav-links a { margin-left: 0; }
+        .nav-brand { font-size: 1rem; }
+        .tabs { flex-wrap: wrap; }
+    }
+</style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <div class="nav-brand">English Medium P&P School</div>
+        <a class="nav-brand" href="index.html"><img src="image/kapeeka-crest.svg" alt="" width="38" height="44">Kapeeka High School</a>
         <div class="nav-links">
-            <a href="EMPS.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Visit School</a>
@@ -317,133 +329,37 @@
 
         <!-- Welcome Message -->
         <div class="content-card">
-            <h2>Join Our Family</h2>
-            <p>
-                Thank you for considering <strong>English Medium Pre & Primary School, Wakiso</strong> 
-                for your child's education. We are excited to welcome new learners into our community 
-                of excellence. Our admissions process is simple, transparent, and designed to ensure 
-                a smooth transition for both the child and the family.
-            </p>
-            <p>
-                We accept applications for <strong>Baby Class through Primary Seven (P.7)</strong> 
-                throughout the year, subject to space availability.
-            </p>
+            <h2>Admissions</h2>
+            <p>Use the online form to send learner and parent or guardian details to Kapeeka High School for review. The school will follow up using the contact information you provide.</p>
+            <p>Applications can be submitted for Senior One through Senior Six. Confirm available places, required documents, and current fees with the school before reporting.</p>
         </div>
-
-        <!-- How to Apply Steps -->
         <div class="content-card">
             <h2>How to Apply</h2>
-            <p>Follow these simple steps to secure a place for your child:</p>
-            
             <div class="steps-container">
-                <div class="step-item">
-                    <div class="step-number">1</div>
-                    <div class="step-text">
-                        <h3>Fill Out the Application Form</h3>
-                        <p>Complete our online application form with accurate details about the student and parent/guardian.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">2</div>
-                    <div class="step-text">
-                        <h3>Submit Required Documents</h3>
-                        <p>Bring the necessary documents (listed below) to the school office for verification.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">3</div>
-                    <div class="step-text">
-                        <h3>Interview / Assessment</h3>
-                        <p>A brief and friendly assessment will be conducted for the child to determine their placement level.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">4</div>
-                    <div class="step-text">
-                        <h3>Receive Admission Letter</h3>
-                        <p>Successful applicants will receive an admission letter with details on fees and reporting dates.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">5</div>
-                    <div class="step-text">
-                        <h3>Pay Fees & Report</h3>
-                        <p>Complete the fee payment and report to school on the designated date to begin the learning journey.</p>
-                    </div>
-                </div>
+                <div class="step-item"><div class="step-number">1</div><div class="step-text"><h3>Complete the form</h3><p>Provide accurate learner and parent or guardian details.</p></div></div>
+                <div class="step-item"><div class="step-number">2</div><div class="step-text"><h3>Send supporting documents</h3><p>The admissions office will confirm which documents to submit.</p></div></div>
+                <div class="step-item"><div class="step-number">3</div><div class="step-text"><h3>Wait for follow-up</h3><p>The school will contact you about placement, fees, and reporting arrangements.</p></div></div>
             </div>
         </div>
-
-        <!-- Requirements -->
         <div class="content-card">
-            <h2>Admission Requirements</h2>
-            <p>Please prepare the following documents when submitting your application:</p>
+            <h2>Before You Apply</h2>
             <ul class="requirements-list">
-                <li>Photocopy of the child's Birth Certificate</li>
-                <li>Photocopy of Parent/Guardian National ID</li>
-                <li>Two (2) recent passport-sized photographs of the child</li>
-                <li>Report card or testimonial from previous school (for Primary applicants)</li>
-                <li>Immunization card (for Pre-Primary applicants)</li>
-                <li>Completed Application Form (Online or at the school office)</li>
+                <li>Have the learner's current details ready.</li>
+                <li>Include a working parent or guardian phone number.</li>
+                <li>Prepare previous school records if requested by the admissions office.</li>
+                <li>Confirm current documents, class availability, and fees directly with the school.</li>
             </ul>
         </div>
-
-        <!-- Fees Structure -->
-        <div class="content-card">
-            <h2>Fees Structure (Per Term)</h2>
-            <p>
-                Below is an indicative fees structure. For a detailed and current fees breakdown, 
-                please contact the school office directly.
-            </p>
-            <table class="fees-table">
-                <thead>
-                    <tr>
-                        <th>Class</th>
-                        <th>Tuition (UGX)</th>
-                        <th>Requirements</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Baby Class - Top Class</td>
-                        <td>450,000</td>
-                        <td>Scholastic materials included</td>
-                    </tr>
-                    <tr>
-                        <td>Primary One - Primary Three</td>
-                        <td>550,000</td>
-                        <td>Books & Uniforms sold separately</td>
-                    </tr>
-                    <tr>
-                        <td>Primary Four - Primary Six</td>
-                        <td>600,000</td>
-                        <td>Books & Uniforms sold separately</td>
-                    </tr>
-                    <tr>
-                        <td>Primary Seven (P.7)</td>
-                        <td>650,000</td>
-                        <td>Includes mock exam fees</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="fees-note">
-                * Fees are payable at the beginning of each term. We offer flexible payment plans for parents with multiple children.
-            </p>
-        </div>
-
-        <!-- Call to Action -->
         <div class="content-card cta-box">
-            <h2>Ready to Enroll Your Child?</h2>
-            <p>Start the application process today. It only takes a few minutes.</p>
-            <a href="application.html" class="btn-apply">Fill Application Form →</a>
+            <h2>Start an Application</h2>
+            <p>Send your application online or sign in to the student portal if you already have an account.</p>
+            <a href="application.html" class="btn-apply">Apply for Admission →</a>
             <a href="portal.html" class="btn-apply">Student Portal Login →</a>
         </div>
-
     </div>
-
-    <!-- Footer -->
+<!-- Footer -->
     <footer>
-        &copy; 2023 English Medium Pre & Primary School, Wakiso. All Rights Reserved.
+        &copy; Kapeeka High School
     </footer>
 
 </body>
