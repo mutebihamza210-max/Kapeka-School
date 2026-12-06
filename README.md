@@ -32,6 +32,14 @@ Real collections require the school to register as a merchant with each provider
 - MTN: `KHS_MTN_SUBSCRIPTION_KEY`, `KHS_MTN_API_USER`, and `KHS_MTN_API_KEY`. Optional: `KHS_MTN_BASE_URL` (defaults to MTN sandbox) and `KHS_MTN_TARGET_ENV` (defaults to `sandbox`; use the environment value issued for the school's production account).
 - Airtel: `KHS_AIRTEL_CLIENT_ID` and `KHS_AIRTEL_CLIENT_SECRET`. Optional: `KHS_AIRTEL_BASE_URL` (defaults to Airtel UAT).
 
+For this computer's XAMPP installation, add the `SetEnv` lines for the provider accounts the school has received to `C:\Users\A1\OneDrive\Desktop\Kapeeka\apache\conf\extra\httpd-xampp.conf`, then restart Apache in the XAMPP Control Panel. Keep this file outside `htdocs`; never commit real credentials. Example with placeholders:
+
+    SetEnv KHS_MTN_SUBSCRIPTION_KEY "replace-with-school-mtn-key"
+    SetEnv KHS_MTN_API_USER "replace-with-school-mtn-api-user"
+    SetEnv KHS_MTN_API_KEY "replace-with-school-mtn-api-key"
+    SetEnv KHS_AIRTEL_CLIENT_ID "replace-with-school-airtel-client-id"
+    SetEnv KHS_AIRTEL_CLIENT_SECRET "replace-with-school-airtel-client-secret"
+
 Use each provider's sandbox/UAT credentials and endpoint first. For production, use the production endpoint and target environment supplied by the provider after onboarding and approval. A payment is requested on the student's phone; the student must approve it, then use **Check status** in the portal. The server queries the selected provider before recording success. The school must confirm its merchant account, currency, and approved fee collection procedures before accepting live payments.
 
 ## Database connection

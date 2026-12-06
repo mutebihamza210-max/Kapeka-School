@@ -715,7 +715,7 @@
             <a href="admissions.html">Admissions</a>
             <a href="visit-school.html">Visit Us</a>
             <a href="directory.html">Directory</a>
-            <a href="http://localhost/EMPS/portal.html">Portal</a>
+            <a href="portal.html#fees">Fees &amp; Portal</a>
             <a href="contact.html">Contact</a>
             <a href="tutor.html">Ask Tutor</a>
         </div>
@@ -1083,7 +1083,10 @@ async function loadFees() {
         const providers = data.payment_providers || {};
         const providerSelect = document.getElementById('paymentNetwork');
         Array.from(providerSelect.options).forEach(option => {
-            option.disabled = providers[option.value] !== true;
+            const isReady = providers[option.value] === true;
+            const providerName = option.value === 'MTN' ? 'MTN Mobile Money' : 'Airtel Money';
+            option.textContent = isReady ? providerName : `${providerName} (setup required)`;
+            option.disabled = !isReady;
         });
         const firstReady = Array.from(providerSelect.options).find(option => !option.disabled);
         if (firstReady && providerSelect.selectedOptions[0]?.disabled) providerSelect.value = firstReady.value;
@@ -1099,8 +1102,18 @@ async function loadFees() {
         document.getElementById('paymentPhone').disabled = !canPay;
         amountInput.disabled = !canPay;
         payButton.disabled = !canPay;
+        payButton.textContent = !providerReady
+            ? 'Payments not configured'
+            : Number(data.summary.balance) <= 0
+                ? 'No balance due'
+                : available <= 0
+                    ? 'Payment pending'
+                    : 'Request payment';
         if (!providerReady) {
-            setPaymentNotice('Mobile money collections are not configured yet. The school administrator must add the MTN and/or Airtel merchant settings on the server before students can make real payments.');
+            const missingSetup = [];
+            if (providers.MTN !== true) missingSetup.push('MTN: KHS_MTN_SUBSCRIPTION_KEY, KHS_MTN_API_USER, KHS_MTN_API_KEY');
+            if (providers.AIRTEL !== true) missingSetup.push('Airtel: KHS_AIRTEL_CLIENT_ID, KHS_AIRTEL_CLIENT_SECRET');
+            setPaymentNotice(`Payments are disabled because this server has no merchant credentials. Ask the school administrator to configure ${missingSetup.join('; ')} in the PHP server environment, restart Apache, and reload this page.`, 'error');
         } else if (Number(data.summary.balance) <= 0) {
             setPaymentNotice('No fee balance is due on this account.', 'success');
         } else if (available <= 0) {

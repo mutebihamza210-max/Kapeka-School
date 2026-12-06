@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus | Kapeeka High School</title>
+    <meta name="description" content="School information, academic enquiries, visit details, announcements, frequently asked questions, policies, and achievements for Kapeeka High School.">
     <style>
         /* General Reset */
         * {
@@ -274,6 +275,172 @@
             margin-bottom: 0;
         }
 
+        .visit-topic-nav {
+            display: flex;
+            width: min(100%, 1000px);
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: -12px 0 28px;
+        }
+
+        .visit-topic-nav a {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            padding: 8px 14px;
+            border: 1px solid #cbd5df;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #102a43;
+            font-size: 0.92rem;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .visit-topic-nav a:hover,
+        .visit-topic-nav a:focus-visible {
+            border-color: #1c8e7a;
+            background: #eaf6f3;
+        }
+
+        .visit-card[id] { scroll-margin-top: 100px; }
+
+        .visit-eyebrow {
+            margin-bottom: 8px !important;
+            color: #1c8e7a !important;
+            font-size: 0.78rem !important;
+            font-weight: 750;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .visit-facts,
+        .visit-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .visit-fact,
+        .visit-info-card {
+            padding: 18px;
+            border: 1px solid #e1e8ef;
+            border-radius: 12px;
+            background: #f7f9fc;
+        }
+
+        .visit-fact strong,
+        .visit-info-card h3 {
+            display: block;
+            margin: 0 0 7px;
+            color: #102a43;
+            font-size: 1rem;
+        }
+
+        .visit-fact span,
+        .visit-info-card p {
+            display: block;
+            margin: 0;
+            color: #526779;
+            font-size: 0.96rem;
+            line-height: 1.6;
+        }
+
+        .visit-card address {
+            margin: 18px 0;
+            color: #425466;
+            font-size: 1rem;
+            font-style: normal;
+            line-height: 1.8;
+        }
+
+        .visit-card address a,
+        .visit-card a:not(.visit-action) {
+            color: #102a43;
+            text-underline-offset: 3px;
+        }
+
+        .visit-callout,
+        .visit-empty-state {
+            margin: 18px 0 0;
+            padding: 16px 18px;
+            border-left: 4px solid #e0a62d;
+            border-radius: 0 9px 9px 0;
+            background: #fff8f0;
+            color: #526779;
+            line-height: 1.65;
+        }
+
+        .visit-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .visit-action {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 17px;
+            border: 2px solid #102a43;
+            border-radius: 8px;
+            background: #102a43;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .visit-action--secondary {
+            background: transparent;
+            color: #102a43;
+        }
+
+        .visit-faq details { border-bottom: 1px solid #e1e8ef; }
+        .visit-faq details:first-child { border-top: 1px solid #e1e8ef; }
+
+        .visit-faq summary {
+            position: relative;
+            padding: 17px 38px 17px 2px;
+            color: #102a43;
+            cursor: pointer;
+            font-size: 1.02rem;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .visit-faq summary::-webkit-details-marker { display: none; }
+
+        .visit-faq summary::after {
+            position: absolute;
+            top: 16px;
+            right: 5px;
+            color: #1c8e7a;
+            content: "+";
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        .visit-faq details[open] summary::after { content: "-"; }
+
+        .visit-faq__answer {
+            padding: 0 28px 16px 2px;
+            color: #526779;
+            line-height: 1.7;
+        }
+
+        .visit-faq details[open] .visit-faq__answer {
+            animation: visit-faq-open 180ms ease-out both;
+        }
+
+        @keyframes visit-faq-open {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* Performance Table */
         .performance-table {
             width: 100%;
@@ -339,6 +506,7 @@
             .bus-section img {
                 width: 100%;
             }
+            .visit-topic-nav { justify-content: flex-start; }
             .performance-table {
                 font-size: 0.85rem;
             }
@@ -370,27 +538,131 @@
             <a href="contact.html">Contact</a>
             <a href="directory.html">Directory</a>
             <a href="tutor.html">Ask Tutor</a>
-            <a href="http://localhost/EMPS/portal.html">Portal</a>
+            <a href="portal.html#fees">Fees &amp; Portal</a>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <div class="container">
-        <div class="page-banner"><h1>Campus & School Life</h1></div>
-        <div class="visit-card">
-            <h2>Welcome to Kapeeka High School</h2>
-            <p>Contact the school to arrange a campus visit and confirm current visit times and requirements.</p>
-            <div class="activities-grid">
-                <div class="activity-card"><span class="activity-icon">📘</span><h3>Admissions</h3><p>Review the application steps and send learner details for consideration.</p><a href="admissions.html">Admissions information →</a></div>
-                <div class="activity-card"><span class="activity-icon">🎓</span><h3>Student Portal</h3><p>Sign in to access your fees, timetable, and academic results.</p><a href="http://localhost/EMPS/portal.html">Open student portal →</a></div>
-                <div class="activity-card"><span class="activity-icon">✉️</span><h3>Contact</h3><p>Send a message to the school through the contact form.</p><a href="contact.html">Contact the school →</a></div>
+    <main class="container">
+        <div class="page-banner"><h1>Campus &amp; School Life</h1></div>
+
+        <nav class="visit-topic-nav" aria-label="On this page">
+            <a href="#school-identity">School identity</a>
+            <a href="#academics">Academics</a>
+            <a href="#practical-details">Visit details</a>
+            <a href="#announcements">News</a>
+            <a href="#frequently-asked">FAQs</a>
+            <a href="#policies">Policies</a>
+            <a href="#achievements">Achievements</a>
+        </nav>
+
+        <section class="visit-card" id="school-identity" aria-labelledby="school-identity-heading">
+            <p class="visit-eyebrow">About the school</p>
+            <h2 id="school-identity-heading">Welcome to Kapeeka High School</h2>
+            <p>Kapeeka High School shares admissions information for Senior One through Senior Six and provides online services for current learners. Families can use this page to find school information, plan a visit, and contact the school with questions.</p>
+            <div class="visit-facts" aria-label="School information">
+                <div class="visit-fact"><strong>School</strong><span>Kapeeka High School</span></div>
+                <div class="visit-fact"><strong>Admissions information</strong><span>Senior One to Senior Six</span></div>
+                <div class="visit-fact"><strong>Postal address</strong><span>P.O. Box 171032, Luwero</span></div>
             </div>
-        </div>
-        <div class="visit-card">
-            <h2>Student Services</h2>
-            <p>Portal records depend on information entered by authorized school staff. If a fee item, timetable, or result is missing, contact the school for assistance.</p>
-        </div>
-    </div>
+            <p class="visit-callout">The school's official mission, vision, core values, history, and leadership profile have not yet been provided for this website. Contact the school for its approved identity information.</p>
+            <div class="visit-actions">
+                <a class="visit-action" href="about.html">About the school</a>
+                <a class="visit-action visit-action--secondary" href="contact.html">Contact the school</a>
+            </div>
+        </section>
+
+        <section class="visit-card" id="academics" aria-labelledby="academics-heading">
+            <p class="visit-eyebrow">Learning and admissions</p>
+            <h2 id="academics-heading">Academic information</h2>
+            <p>The admissions information covers applications for Senior One through Senior Six. Current class availability and placement should be confirmed with the admissions office.</p>
+            <div class="visit-info-grid">
+                <article class="visit-info-card">
+                    <h3>Classes</h3>
+                    <p>The application form lists Senior One, Senior Two, Senior Three, Senior Four, Senior Five, and Senior Six.</p>
+                </article>
+                <article class="visit-info-card">
+                    <h3>Subjects and programmes</h3>
+                    <p>Subject combinations and a detailed curriculum are not currently published on this website. Contact the school for current approved information.</p>
+                </article>
+                <article class="visit-info-card">
+                    <h3>Student services</h3>
+                    <p>Signed-in learners can view fee items, examination timetables, and academic results available to their account.</p>
+                </article>
+            </div>
+            <div class="visit-actions">
+                <a class="visit-action" href="admissions.html">Admissions information</a>
+                <a class="visit-action visit-action--secondary" href="application.html">Apply for admission</a>
+                <a class="visit-action visit-action--secondary" href="portal.html#fees">Student portal</a>
+            </div>
+        </section>
+
+        <section class="visit-card" id="practical-details" aria-labelledby="practical-details-heading">
+            <p class="visit-eyebrow">Plan ahead</p>
+            <h2 id="practical-details-heading">Practical visit details</h2>
+            <p>Please contact the school before travelling to arrange a visit and confirm current visit times and requirements. The website does not publish office hours or a precise campus map location.</p>
+            <address>
+                <strong>Kapeeka High School</strong><br>
+                P.O. Box 171032, Luwero<br>
+                Telephone: <a href="tel:+256774571337">+256 774 571 337</a><br>
+                Email: <a href="mailto:kapeekahighschool2027@gmail.com">kapeekahighschool2027@gmail.com</a>
+            </address>
+            <div class="visit-actions">
+                <a class="visit-action" href="tel:+256774571337">Call to arrange a visit</a>
+                <a class="visit-action visit-action--secondary" href="contact.html">Send a message</a>
+            </div>
+        </section>
+
+        <section class="visit-card" id="announcements" aria-labelledby="announcements-heading">
+            <p class="visit-eyebrow">Stay informed</p>
+            <h2 id="announcements-heading">News and announcements</h2>
+            <p class="visit-empty-state">There are no dated school announcements published on this page yet. For current term dates, visit availability, admissions notices, or other time-sensitive information, please contact the school directly.</p>
+        </section>
+
+        <section class="visit-card visit-faq" id="frequently-asked" aria-labelledby="faq-heading">
+            <p class="visit-eyebrow">Quick answers</p>
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <details>
+                <summary>Which classes can I apply for?</summary>
+                <div class="visit-faq__answer">The admissions form lists Senior One through Senior Six. Contact the school to confirm current class availability before reporting.</div>
+            </details>
+            <details>
+                <summary>Which subjects or programmes are offered?</summary>
+                <div class="visit-faq__answer">Subject combinations and detailed curriculum information are not published here. Please contact the school for its current approved programme information.</div>
+            </details>
+            <details>
+                <summary>Which documents should I prepare?</summary>
+                <div class="visit-faq__answer">The admissions office will confirm which supporting documents to submit. Previous school records may be useful if requested.</div>
+            </details>
+            <details>
+                <summary>How do I arrange a school visit?</summary>
+                <div class="visit-faq__answer">Call or message the school before travelling to confirm visit times and requirements. Office hours and a precise campus map location are not currently listed on this website.</div>
+            </details>
+            <details>
+                <summary>Where can I find current school fees?</summary>
+                <div class="visit-faq__answer">Current fee amounts are not published here. Contact the school to confirm fees. Learners with portal accounts can view the fee items and balances recorded for their account.</div>
+            </details>
+            <details>
+                <summary>What can learners do in the student portal?</summary>
+                <div class="visit-faq__answer">Signed-in learners can view fee information, examination timetables, and academic results available to their account. <a href="portal.html#fees">Open the student portal</a>.</div>
+            </details>
+        </section>
+
+        <section class="visit-card" id="policies" aria-labelledby="policies-heading">
+            <p class="visit-eyebrow">Official information</p>
+            <h2 id="policies-heading">School policies</h2>
+            <p>Official school policy documents are not currently published on this page. Contact the school for current policies and requirements, including admissions, learner welfare, fees, and campus visits.</p>
+            <div class="visit-actions">
+                <a class="visit-action" href="contact.html">Ask about a school policy</a>
+                <a class="visit-action visit-action--secondary" href="privacy.html">Website privacy notice</a>
+            </div>
+        </section>
+
+        <section class="visit-card" id="achievements" aria-labelledby="achievements-heading">
+            <p class="visit-eyebrow">School community</p>
+            <h2 id="achievements-heading">Achievements</h2>
+            <p>No verified awards, examination highlights, or learner achievement stories have been supplied for publication on this page yet. School-approved highlights can be shared here when available.</p>
+        </section>
+    </main>
 <!-- Footer -->
     <section class="student-gallery" aria-labelledby="student-gallery-heading">
     <div class="student-gallery__intro">

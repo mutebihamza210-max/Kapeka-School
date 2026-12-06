@@ -10,7 +10,7 @@ $stmt->execute([$reg]);
 $fees = $stmt->fetchAll();
 
 // Include provider-confirmed payments in the balance. Pending provider requests
-// reserve funds briefly to avoid starting multiple requests for the same balance.
+// reserve funds while their status is unresolved to prevent duplicate charges.
 $total = 0;
 $paid = 0;
 foreach ($fees as $f) {

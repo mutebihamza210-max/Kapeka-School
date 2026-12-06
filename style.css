@@ -1303,3 +1303,78 @@ html.school-background-ready body::before {
     .directory-search-row { align-items: stretch; flex-direction: column; }
     .directory-search-row button { width: 100%; }
 }
+
+/* Shared page and interaction motion. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    animation: khs-page-arrive 420ms cubic-bezier(.2, .7, .25, 1);
+}
+
+@keyframes khs-page-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+nav :is(.nav-links, .links, .directory-nav-links, .tutor-nav-links, .privacy-nav__links) a {
+    position: relative;
+    text-decoration: none;
+}
+
+nav :is(.nav-links, .links, .directory-nav-links, .tutor-nav-links, .privacy-nav__links) a::after {
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease;
+}
+
+nav :is(.nav-links, .links, .directory-nav-links, .tutor-nav-links, .privacy-nav__links) a:hover::after,
+nav :is(.nav-links, .links, .directory-nav-links, .tutor-nav-links, .privacy-nav__links) a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid rgba(224, 166, 45, 0.9);
+    outline-offset: 3px;
+}
+
+:is(.card, .about-card, .contact-card, .activity-card, .visit-card, .directory-card, .privacy-card) {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+:is(.button, .button-primary, .button-secondary, .btn-apply, .submit-btn, .about-actions a, .directory-portal-link) {
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.card, .about-card, .contact-card, .activity-card, .visit-card, .directory-card, .privacy-card):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 34px rgba(16, 42, 67, 0.14);
+    }
+
+    :is(.button, .button-primary, .button-secondary, .btn-apply, .submit-btn, .about-actions a, .directory-portal-link):not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(16, 42, 67, 0.18);
+        filter: brightness(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

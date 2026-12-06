@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Notice | Kapeeka High School</title>
+    <meta name="description" content="How information entered in Kapeeka High School's contact and admissions forms is sent and used.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+            margin: 0;
+            color: #243b53;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .privacy-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 14px clamp(18px, 4vw, 36px);
+            background: #102a43;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+        .privacy-nav a { color: #fff; text-decoration: none; }
+        .privacy-nav__brand { font-weight: 750; letter-spacing: 0.04em; }
+        .privacy-nav__links { display: flex; flex-wrap: wrap; gap: 16px; }
+        .privacy-nav__links a:hover,
+        .privacy-nav__links a:focus-visible { color: #f0c568; }
+        .privacy-main {
+            width: min(100% - 32px, 900px);
+            margin: 44px auto;
+            flex: 1;
+        }
+        .privacy-card {
+            padding: clamp(24px, 5vw, 48px);
+            border-top: 7px solid #e0a62d;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 15px 35px rgba(16, 42, 67, 0.12);
+        }
+        .privacy-card h1,
+        .privacy-card h2 { color: #102a43; }
+        .privacy-card h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+        .privacy-card h2 { margin: 30px 0 10px; font-size: 1.25rem; }
+        .privacy-card p,
+        .privacy-card li { color: #425466; line-height: 1.7; }
+        .privacy-card ul { padding-left: 22px; }
+        .privacy-card a { color: #102a43; text-underline-offset: 3px; }
+        .privacy-updated { margin: 0 0 24px; color: #627d98 !important; font-size: 0.9rem; }
+        .privacy-callout {
+            margin-top: 24px;
+            padding: 16px 18px;
+            border-left: 4px solid #e0a62d;
+            background: #fff8f0;
+        }
+        @media (max-width: 700px) {
+            .privacy-nav { align-items: flex-start; flex-direction: column; }
+            .privacy-nav__links { gap: 10px 14px; }
+            .privacy-main { margin: 24px auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="privacy-nav" aria-label="Main navigation">
+            <a class="privacy-nav__brand" href="index.html">Kapeeka High School</a>
+            <div class="privacy-nav__links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="privacy-main">
+        <article class="privacy-card">
+            <h1>Privacy notice</h1>
+            <p class="privacy-updated">Information about the contact and admissions forms on this website.</p>
+
+            <p>This notice covers the contact and admissions forms. It explains what those forms ask for and what happens when you send the information. The school uses it to respond to enquiries and review admission applications. The website does not yet publish a full privacy explanation for student portal, mobile money, and tutor services.</p>
+
+            <h2>Contact form</h2>
+            <p>The contact form asks for your name, email address, subject, and message. When you submit it, those details are sent to the school website server and saved in the school's contact-message database so the school can respond.</p>
+
+            <h2>Admissions form</h2>
+            <p>The admissions form asks for learner and parent or guardian details, including the learner's date of birth and the parent's contact details. Previous school and medical or allergy information are optional.</p>
+            <p>Submitting the form opens a pre-filled WhatsApp message for you to review. The information is sent to the school only if you choose to send that message in WhatsApp. WhatsApp is a separate service and processes the message under its own privacy terms. Please avoid entering optional medical details unless they are relevant to the application.</p>
+
+            <h2>Student portal</h2>
+            <p>Signed-in learners may see fee records, examination timetables, and academic results associated with their account. Contact the school if information in your account is missing or needs correction.</p>
+
+            <h2>Questions about your information</h2>
+            <p>The website does not currently publish how long contact messages or application information are kept, or which school staff can access them. For questions about a submission or the school's handling of information, contact Kapeeka High School at <a href="mailto:kapeekahighschool2027@gmail.com">kapeekahighschool2027@gmail.com</a> or <a href="tel:+256774571337">+256 774 571 337</a>.</p>
+
+            <p class="privacy-callout">A parent or guardian should complete an application for a learner. Review the information carefully before sending it, especially the learner's date of birth and any optional health details.</p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <section aria-label="School contact information">
+                <h2 class="site-footer__heading">Contact</h2>
+                <ul class="site-footer__contacts">
+                    <li>Tel. <a href="tel:+256774571337">+256 774 571 337</a></li>
+                    <li>Email: <a href="mailto:kapeekahighschool2027@gmail.com">kapeekahighschool2027@gmail.com</a></li>
+                    <li>Address: P.O. Box 171032, Luwero</li>
+                </ul>
+            </section>
+            <section aria-label="Related links">
+                <h2 class="site-footer__heading">More information</h2>
+                <ul class="site-footer__contacts">
+                    <li><a href="about.html">About the school</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact.html">Contact form</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="site-footer__bottom">&copy; Kapeeka High School</p>
+    </footer>
+</body>
+</html>
